@@ -1,0 +1,91 @@
+<svg width="520" height="150" viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dmD" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#3A7CC4"/>
+      <stop offset="50%" stop-color="#4A9FD4"/>
+      <stop offset="100%" stop-color="#6FC3E8"/>
+    </linearGradient>
+    <linearGradient id="dsD" x1="0%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+    <radialGradient id="gcD" cx="45%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="rgba(110,195,232,0.35)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+    <clipPath id="dcD">
+      <path d="M72 5 C72 5 24 54 24 82 C24 109 46 130 72 130 C98 130 120 109 120 82 C120 54 72 5 72 5Z"/>
+    </clipPath>
+    <filter id="ssD">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="rgba(0,20,50,0.5)"/>
+    </filter>
+  </defs>
+
+  <!-- Dark background -->
+  <rect width="520" height="150" fill="#0D1F35" rx="0"/>
+
+  <!-- Subtle background grid pattern -->
+  <g opacity="0.04" stroke="white" stroke-width="0.8">
+    <line x1="0" y1="30"  x2="520" y2="30"/>
+    <line x1="0" y1="60"  x2="520" y2="60"/>
+    <line x1="0" y1="90"  x2="520" y2="90"/>
+    <line x1="0" y1="120" x2="520" y2="120"/>
+    <line x1="80"  y1="0" x2="80"  y2="150"/>
+    <line x1="160" y1="0" x2="160" y2="150"/>
+    <line x1="240" y1="0" x2="240" y2="150"/>
+    <line x1="320" y1="0" x2="320" y2="150"/>
+    <line x1="400" y1="0" x2="400" y2="150"/>
+    <line x1="480" y1="0" x2="480" y2="150"/>
+  </g>
+
+  <!-- DROP ICON -->
+  <g filter="url(#ssD)">
+    <path d="M72 5 C72 5 24 54 24 82 C24 109 46 130 72 130 C98 130 120 109 120 82 C120 54 72 5 72 5Z"
+          fill="url(#dmD)"/>
+    <path d="M72 5 C72 5 24 54 24 82 C24 109 46 130 72 130 C98 130 120 109 120 82 C120 54 72 5 72 5Z"
+          fill="url(#gcD)"/>
+  </g>
+  <g clip-path="url(#dcD)" opacity="0.14">
+    <line x1="18" y1="38" x2="126" y2="38" stroke="white" stroke-width="1"/>
+    <line x1="18" y1="53" x2="126" y2="53" stroke="white" stroke-width="1"/>
+    <line x1="18" y1="68" x2="126" y2="68" stroke="white" stroke-width="1"/>
+    <line x1="18" y1="83" x2="126" y2="83" stroke="white" stroke-width="1"/>
+    <line x1="18" y1="98" x2="126" y2="98" stroke="white" stroke-width="1"/>
+    <line x1="36" y1="5"  x2="36"  y2="132" stroke="white" stroke-width="1"/>
+    <line x1="51" y1="5"  x2="51"  y2="132" stroke="white" stroke-width="1"/>
+    <line x1="66" y1="5"  x2="66"  y2="132" stroke="white" stroke-width="1"/>
+    <line x1="81" y1="5"  x2="81"  y2="132" stroke="white" stroke-width="1"/>
+    <line x1="96" y1="5"  x2="96"  y2="132" stroke="white" stroke-width="1"/>
+    <line x1="111" y1="5" x2="111" y2="132" stroke="white" stroke-width="1"/>
+  </g>
+  <g clip-path="url(#dcD)">
+    <path d="M20 88 Q30 74 40 88 Q50 102 60 88 Q70 74 80 88 Q90 102 100 88 Q110 74 120 88 Q130 102 140 88"
+          fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="48"  cy="50" r="4.5" fill="#E8A020"/>
+    <circle cx="72"  cy="34" r="5.2" fill="#E8A020"/>
+    <circle cx="96"  cy="54" r="4.5" fill="#E8A020"/>
+    <circle cx="56"  cy="70" r="3.8" fill="#F5C040"/>
+    <circle cx="88"  cy="72" r="3.8" fill="#F5C040"/>
+    <circle cx="72"  cy="82" r="3.2" fill="rgba(255,255,255,0.65)"/>
+    <line x1="48" y1="50" x2="72" y2="34" stroke="rgba(232,160,32,0.7)" stroke-width="1.8"/>
+    <line x1="72" y1="34" x2="96" y2="54" stroke="rgba(232,160,32,0.7)" stroke-width="1.8"/>
+    <line x1="48" y1="50" x2="56" y2="70" stroke="rgba(232,160,32,0.55)" stroke-width="1.5"/>
+    <line x1="96" y1="54" x2="88" y2="72" stroke="rgba(232,160,32,0.55)" stroke-width="1.5"/>
+    <line x1="56" y1="70" x2="72" y2="82" stroke="rgba(232,160,32,0.45)" stroke-width="1.2"/>
+    <line x1="88" y1="72" x2="72" y2="82" stroke="rgba(232,160,32,0.45)" stroke-width="1.2"/>
+    <circle cx="72" cy="34" r="9"  fill="none" stroke="rgba(232,160,32,0.28)" stroke-width="2"/>
+    <circle cx="48" cy="50" r="7.5" fill="none" stroke="rgba(232,160,32,0.2)"  stroke-width="1.5"/>
+    <circle cx="96" cy="54" r="7.5" fill="none" stroke="rgba(232,160,32,0.2)"  stroke-width="1.5"/>
+  </g>
+  <path d="M72 5 C72 5 24 54 24 82 C24 109 46 130 72 130 C98 130 120 109 120 82 C120 54 72 5 72 5Z"
+        fill="url(#dsD)"/>
+  <path d="M52 20 C48 30 40 48 38 64" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- TEXT on dark -->
+  <text x="142" y="88" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="bold"
+        fill="white" letter-spacing="-1">LHH</text>
+  <rect x="142" y="97" width="370" height="3.5" rx="1.8" fill="#E8A020"/>
+  <text x="143" y="116" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="white" font-weight="bold" letter-spacing="0.8">LABORATOIRE D'HYDRAULIQUE</text>
+  <text x="143" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#6FC3E8" letter-spacing="0.8">ET D'HYDROINFORMATIQUE</text>
+  <text x="143" y="147" font-family="Georgia, 'Times New Roman', serif" font-size="9.5" fill="#4A7A9B" letter-spacing="0.3">UEH-CHCL  ·  INRS Québec  ·  Limonade, Haïti</text>
+</svg>

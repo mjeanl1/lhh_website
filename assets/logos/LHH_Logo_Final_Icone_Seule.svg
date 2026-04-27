@@ -1,0 +1,68 @@
+<svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dm2" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#1E4976"/>
+      <stop offset="50%" stop-color="#2E6DA4"/>
+      <stop offset="100%" stop-color="#4A9FD4"/>
+    </linearGradient>
+    <linearGradient id="ds2" x1="0%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.25)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+    <radialGradient id="gc2" cx="45%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="rgba(90,171,221,0.4)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+    <clipPath id="dc2">
+      <path d="M70 4 C70 4 18 57 18 88 C18 118 42 136 70 136 C98 136 122 118 122 88 C122 57 70 4 70 4Z"/>
+    </clipPath>
+    <filter id="ss3">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="rgba(26,58,92,0.3)"/>
+    </filter>
+  </defs>
+  <g filter="url(#ss3)">
+    <path d="M70 4 C70 4 18 57 18 88 C18 118 42 136 70 136 C98 136 122 118 122 88 C122 57 70 4 70 4Z"
+          fill="url(#dm2)"/>
+    <path d="M70 4 C70 4 18 57 18 88 C18 118 42 136 70 136 C98 136 122 118 122 88 C122 57 70 4 70 4Z"
+          fill="url(#gc2)"/>
+  </g>
+  <g clip-path="url(#dc2)" opacity="0.13">
+    <line x1="12" y1="42"  x2="128" y2="42"  stroke="white" stroke-width="1.2"/>
+    <line x1="12" y1="60"  x2="128" y2="60"  stroke="white" stroke-width="1.2"/>
+    <line x1="12" y1="78"  x2="128" y2="78"  stroke="white" stroke-width="1.2"/>
+    <line x1="12" y1="96"  x2="128" y2="96"  stroke="white" stroke-width="1.2"/>
+    <line x1="12" y1="114" x2="128" y2="114" stroke="white" stroke-width="1.2"/>
+    <line x1="34"  y1="2" x2="34"  y2="138" stroke="white" stroke-width="1.2"/>
+    <line x1="52"  y1="2" x2="52"  y2="138" stroke="white" stroke-width="1.2"/>
+    <line x1="70"  y1="2" x2="70"  y2="138" stroke="white" stroke-width="1.2"/>
+    <line x1="88"  y1="2" x2="88"  y2="138" stroke="white" stroke-width="1.2"/>
+    <line x1="106" y1="2" x2="106" y2="138" stroke="white" stroke-width="1.2"/>
+  </g>
+  <g clip-path="url(#dc2)">
+    <path d="M14 90 Q26 74 38 90 Q50 106 62 90 Q74 74 86 90 Q98 106 110 90 Q122 74 134 90 L134 140 L14 140 Z"
+          fill="rgba(255,255,255,0.08)"/>
+    <path d="M14 90 Q26 74 38 90 Q50 106 62 90 Q74 74 86 90 Q98 106 110 90 Q122 74 134 90"
+          fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="3" stroke-linecap="round"/>
+    <!-- Nodes -->
+    <circle cx="44"  cy="52" r="5.5"  fill="#E8A020"/>
+    <circle cx="70"  cy="33" r="6.5"  fill="#E8A020"/>
+    <circle cx="96"  cy="55" r="5.5"  fill="#E8A020"/>
+    <circle cx="54"  cy="74" r="4.5"  fill="#F5C040"/>
+    <circle cx="86"  cy="76" r="4.5"  fill="#F5C040"/>
+    <circle cx="70"  cy="87" r="3.8"  fill="rgba(255,255,255,0.7)"/>
+    <!-- Connections -->
+    <line x1="44" y1="52" x2="70"  y2="33"  stroke="rgba(232,160,32,0.7)" stroke-width="2"/>
+    <line x1="70" y1="33" x2="96"  y2="55"  stroke="rgba(232,160,32,0.7)" stroke-width="2"/>
+    <line x1="44" y1="52" x2="54"  y2="74"  stroke="rgba(232,160,32,0.6)" stroke-width="1.8"/>
+    <line x1="96" y1="55" x2="86"  y2="76"  stroke="rgba(232,160,32,0.6)" stroke-width="1.8"/>
+    <line x1="54" y1="74" x2="70"  y2="87"  stroke="rgba(232,160,32,0.5)" stroke-width="1.5"/>
+    <line x1="86" y1="76" x2="70"  y2="87"  stroke="rgba(232,160,32,0.5)" stroke-width="1.5"/>
+    <!-- Glow rings -->
+    <circle cx="70" cy="33" r="11"  fill="none" stroke="rgba(232,160,32,0.3)" stroke-width="2.5"/>
+    <circle cx="44" cy="52" r="9"   fill="none" stroke="rgba(232,160,32,0.22)" stroke-width="2"/>
+    <circle cx="96" cy="55" r="9"   fill="none" stroke="rgba(232,160,32,0.22)" stroke-width="2"/>
+  </g>
+  <path d="M70 4 C70 4 18 57 18 88 C18 118 42 136 70 136 C98 136 122 118 122 88 C122 57 70 4 70 4Z"
+        fill="url(#ds2)"/>
+  <path d="M48 18 C44 30 36 50 34 68" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="6" stroke-linecap="round"/>
+</svg>

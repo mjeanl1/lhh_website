@@ -1,0 +1,109 @@
+<svg width="520" height="150" viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dropMain" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#1E4976"/>
+      <stop offset="50%" stop-color="#2E6DA4"/>
+      <stop offset="100%" stop-color="#4A9FD4"/>
+    </linearGradient>
+    <linearGradient id="dropSheen" x1="0%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+    <radialGradient id="glowCenter" cx="45%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="rgba(90,171,221,0.35)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+    <clipPath id="dropShape">
+      <path d="M72 5 C72 5 24 54 24 82 C24 109 46 130 72 130 C98 130 120 109 120 82 C120 54 72 5 72 5Z"/>
+    </clipPath>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="rgba(26,58,92,0.28)"/>
+    </filter>
+    <filter id="innerGlow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- DROP ICON -->
+  <g filter="url(#softShadow)">
+    <!-- Main drop -->
+    <path d="M72 5 C72 5 24 54 24 82 C24 109 46 130 72 130 C98 130 120 109 120 82 C120 54 72 5 72 5Z"
+          fill="url(#dropMain)"/>
+    <!-- Glow center -->
+    <path d="M72 5 C72 5 24 54 24 82 C24 109 46 130 72 130 C98 130 120 109 120 82 C120 54 72 5 72 5Z"
+          fill="url(#glowCenter)"/>
+  </g>
+
+  <!-- Grid inside drop -->
+  <g clip-path="url(#dropShape)" opacity="0.14">
+    <line x1="18" y1="38" x2="126" y2="38" stroke="white" stroke-width="1"/>
+    <line x1="18" y1="53" x2="126" y2="53" stroke="white" stroke-width="1"/>
+    <line x1="18" y1="68" x2="126" y2="68" stroke="white" stroke-width="1"/>
+    <line x1="18" y1="83" x2="126" y2="83" stroke="white" stroke-width="1"/>
+    <line x1="18" y1="98" x2="126" y2="98" stroke="white" stroke-width="1"/>
+    <line x1="18" y1="113" x2="126" y2="113" stroke="white" stroke-width="1"/>
+    <line x1="36" y1="5"  x2="36"  y2="132" stroke="white" stroke-width="1"/>
+    <line x1="51" y1="5"  x2="51"  y2="132" stroke="white" stroke-width="1"/>
+    <line x1="66" y1="5"  x2="66"  y2="132" stroke="white" stroke-width="1"/>
+    <line x1="81" y1="5"  x2="81"  y2="132" stroke="white" stroke-width="1"/>
+    <line x1="96" y1="5"  x2="96"  y2="132" stroke="white" stroke-width="1"/>
+    <line x1="111" y1="5" x2="111" y2="132" stroke="white" stroke-width="1"/>
+  </g>
+
+  <!-- Wave band inside drop -->
+  <g clip-path="url(#dropShape)">
+    <!-- Water fill at bottom -->
+    <path d="M20 88 Q30 76 40 88 Q50 100 60 88 Q70 76 80 88 Q90 100 100 88 Q110 76 120 88 L125 88 L125 135 L20 135 Z"
+          fill="rgba(255,255,255,0.07)"/>
+    <!-- Wave line -->
+    <path d="M20 88 Q30 74 40 88 Q50 102 60 88 Q70 74 80 88 Q90 102 100 88 Q110 74 120 88 Q130 102 140 88"
+          fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Second subtler wave -->
+    <path d="M20 100 Q30 88 40 100 Q50 112 60 100 Q70 88 80 100 Q90 112 100 100 Q110 88 120 100"
+          fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Data network — nodes -->
+    <circle cx="48"  cy="50" r="4.5" fill="#E8A020"/>
+    <circle cx="72"  cy="34" r="5"   fill="#E8A020"/>
+    <circle cx="96"  cy="54" r="4.5" fill="#E8A020"/>
+    <circle cx="56"  cy="70" r="3.8" fill="#F5C040"/>
+    <circle cx="88"  cy="72" r="3.8" fill="#F5C040"/>
+    <circle cx="72"  cy="82" r="3.2" fill="rgba(255,255,255,0.6)"/>
+
+    <!-- Network connections -->
+    <line x1="48" y1="50" x2="72" y2="34" stroke="rgba(232,160,32,0.65)" stroke-width="1.8"/>
+    <line x1="72" y1="34" x2="96" y2="54" stroke="rgba(232,160,32,0.65)" stroke-width="1.8"/>
+    <line x1="48" y1="50" x2="56" y2="70" stroke="rgba(232,160,32,0.55)" stroke-width="1.5"/>
+    <line x1="96" y1="54" x2="88" y2="72" stroke="rgba(232,160,32,0.55)" stroke-width="1.5"/>
+    <line x1="56" y1="70" x2="72" y2="82" stroke="rgba(232,160,32,0.45)" stroke-width="1.2"/>
+    <line x1="88" y1="72" x2="72" y2="82" stroke="rgba(232,160,32,0.45)" stroke-width="1.2"/>
+    <line x1="56" y1="70" x2="88" y2="72" stroke="rgba(232,160,32,0.3)"  stroke-width="1"/>
+
+    <!-- Node glow rings -->
+    <circle cx="72" cy="34" r="8" fill="none" stroke="rgba(232,160,32,0.25)" stroke-width="2"/>
+    <circle cx="48" cy="50" r="7" fill="none" stroke="rgba(232,160,32,0.2)"  stroke-width="1.5"/>
+    <circle cx="96" cy="54" r="7" fill="none" stroke="rgba(232,160,32,0.2)"  stroke-width="1.5"/>
+  </g>
+
+  <!-- Drop sheen / highlight -->
+  <path d="M72 5 C72 5 24 54 24 82 C24 109 46 130 72 130 C98 130 120 109 120 82 C120 54 72 5 72 5Z"
+        fill="url(#dropSheen)"/>
+  <!-- Specular highlight -->
+  <path d="M52 20 C48 30 40 48 38 64" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M46 32 C44 38 41 46 40 54" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- === TEXT BLOCK === -->
+  <!-- LHH -->
+  <text x="142" y="88" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="bold" fill="#1A3A5C" letter-spacing="-1">LHH</text>
+
+  <!-- Gold accent bar — full width under LHH -->
+  <rect x="142" y="97" width="370" height="3.5" rx="1.8" fill="#E8A020"/>
+
+  <!-- Lab name line 1 -->
+  <text x="143" y="116" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#1A3A5C" font-weight="bold" letter-spacing="0.8">LABORATOIRE D'HYDRAULIQUE</text>
+  <!-- Lab name line 2 -->
+  <text x="143" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#2E6DA4" letter-spacing="0.8">ET D'HYDROINFORMATIQUE</text>
+  <!-- Partners -->
+  <text x="143" y="147" font-family="Georgia, 'Times New Roman', serif" font-size="9.5" fill="#9AAFBF" letter-spacing="0.3">UEH-CHCL  ·  INRS Québec  ·  Limonade, Haïti</text>
+</svg>

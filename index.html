@@ -3,1515 +3,1153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LHH — Laboratoire d'Hydraulique et d'Hydroinformatique</title>
+<title>LHH — Laboratoire d'Hydraulique et d'Hydroinformatique · UEH-CHCL</title>
+<meta name="description" content="Laboratoire d'Hydraulique et d'Hydroinformatique (LHH) de l'Université d'État d'Haïti, Campus Henry Christophe de Limonade — premier programme de maîtrise en hydraulique et hydroinformatique en Haïti.">
+<meta name="theme-color" content="#1A3A5C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LHH — Laboratoire d'Hydraulique et d'Hydroinformatique">
+<meta property="og:description" content="Recherche et formation en ingénierie de l'eau à l'UEH-CHCL, Haïti. Séminaires LH2 Confluences, programme de maîtrise, chercheurs associés.">
+<meta property="og:url" content="https://lhh.uehchcl.edu.ht/">
+<meta property="og:image" content="https://lhh.uehchcl.edu.ht/assets/logos/og_LHH.png">
+<link rel="icon" type="image/png" href="assets/logos/favicon_LHH.png">
+<link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --navy: #1A3A5C;
+  --navy-deep: #0D1F33;
   --blue: #2E6DA4;
   --sky: #4A9FD4;
   --gold: #E8A020;
   --gold-light: #F5C040;
+  --green: #5E8A4E;
   --cream: #F8F5F0;
-  --white: #FFFFFF;
-  --gray-100: #F0EDE8;
-  --gray-200: #D8D3CC;
-  --gray-400: #9AAFBF;
-  --gray-600: #5A6E7F;
-  --gray-900: #1C2A36;
+  --paper: #FFFFFF;
+  --line: #E4DED5;
+  --gray-100: #F1EDE7;
+  --gray-400: #8FA3B4;
+  --gray-600: #53687A;
+  --ink: #18242F;
   --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 1px 2px rgba(16,32,48,.06), 0 2px 8px rgba(16,32,48,.05);
+  --shadow-md: 0 10px 30px rgba(16,32,48,.10);
+  --nav-h: 72px;
+  --wrap: 1180px;
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
 body {
   font-family: var(--font-body);
-  color: var(--gray-900);
+  font-size: 17px;
+  color: var(--ink);
   background: var(--cream);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  line-height: 1.7;
 }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: var(--wrap); margin: 0 auto; }
+.icon { width: 1em; height: 1em; fill: currentColor; flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 
-/* ==================== LANGUAGE SWITCHER ==================== */
-.lang-switcher {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 1000;
-  display: flex;
-  gap: 2px;
-  background: rgba(26,58,92,0.9);
-  backdrop-filter: blur(12px);
-  border-radius: 8px;
-  padding: 3px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+/* ===== Language visibility: driven by <html lang> ===== */
+html:not([lang="fr"]) [data-lang="fr"],
+html:not([lang="en"]) [data-lang="en"],
+html:not([lang="ht"]) [data-lang="ht"] { display: none !important; }
+
+/* ===== Skip link ===== */
+.skip { position: absolute; left: -999px; top: 8px; background: var(--gold); color: var(--navy); padding: 8px 14px; border-radius: 8px; z-index: 2000; font-weight: 700; }
+.skip:focus { left: 12px; }
+
+/* ===================== NAV ===================== */
+.nav {
+  position: fixed; inset: 0 0 auto 0; height: var(--nav-h); z-index: 1000;
+  display: flex; align-items: center;
+  background: rgba(13,31,51,.72);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  transition: background .3s, box-shadow .3s;
 }
+.nav.scrolled { background: rgba(13,31,51,.94); box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+.nav-inner { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; margin-right: auto; }
+.brand img { height: 42px; width: auto; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-text strong { font-family: var(--font-display); font-size: 21px; letter-spacing: -.3px; }
+.brand-text small { font-size: 11.5px; color: rgba(255,255,255,.6); letter-spacing: .4px; }
 
-.lang-btn {
-  padding: 6px 14px;
-  border: none;
-  background: transparent;
-  color: rgba(255,255,255,0.6);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  border-radius: 6px;
-  transition: all 0.3s;
-  letter-spacing: 0.5px;
-}
-
-.lang-btn.active {
-  background: var(--gold);
-  color: var(--navy);
-}
-
-.lang-btn:hover:not(.active) {
-  color: white;
-  background: rgba(255,255,255,0.1);
-}
-
-/* Hide/show by language */
-[data-lang] { display: none; }
-[data-lang="fr"] { display: block; }
-span[data-lang="fr"], a[data-lang="fr"] { display: inline; }
-
-/* ==================== NAVIGATION ==================== */
-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 900;
-  padding: 16px 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(26,58,92,0.95);
-  backdrop-filter: blur(16px);
-  transition: all 0.4s;
-}
-
-nav.scrolled {
-  padding: 10px 40px;
-  box-shadow: 0 2px 30px rgba(0,0,0,0.15);
-}
-
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
-
-.nav-logo svg { height: 38px; width: auto; }
-
-.nav-logo-text {
-  font-family: var(--font-display);
-  color: white;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 32px;
-  list-style: none;
-  align-items: center;
-}
-
+.nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
 .nav-links a {
-  color: rgba(255,255,255,0.75);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  transition: color 0.3s;
-  position: relative;
+  display: block; padding: 8px 12px; border-radius: 8px;
+  color: rgba(255,255,255,.78); text-decoration: none; font-size: 15px; font-weight: 600;
+  transition: color .2s, background .2s;
 }
+.nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,.08); }
+.nav-links a.active { box-shadow: inset 0 -2px 0 var(--gold); border-radius: 8px 8px 2px 2px; }
 
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--gold);
-  transition: width 0.3s;
+.nav-tools { display: flex; align-items: center; gap: 10px; }
+.nav-social { display: flex; gap: 2px; }
+.nav-social a {
+  width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px;
+  color: rgba(255,255,255,.72); font-size: 17px; transition: color .2s, background .2s;
 }
+.nav-social a:hover { color: #fff; background: rgba(255,255,255,.1); }
 
-.nav-links a:hover { color: white; }
-.nav-links a:hover::after { width: 100%; }
-
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 4px;
+.lang { display: flex; padding: 3px; gap: 2px; border-radius: 9px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); }
+.lang button {
+  border: 0; background: transparent; color: rgba(255,255,255,.65); cursor: pointer;
+  font: 700 12.5px/1 var(--font-body); letter-spacing: .6px; padding: 7px 10px; border-radius: 6px; transition: all .2s;
 }
+.lang button[aria-pressed="true"] { background: var(--gold); color: var(--navy); }
+.lang button:hover:not([aria-pressed="true"]) { color: #fff; background: rgba(255,255,255,.08); }
 
-.hamburger span {
-  width: 24px;
-  height: 2px;
-  background: white;
-  border-radius: 2px;
-  transition: all 0.3s;
+.burger { display: none; width: 42px; height: 42px; border: 0; border-radius: 9px; background: rgba(255,255,255,.08); cursor: pointer; place-items: center; }
+.burger span, .burger span::before, .burger span::after { display: block; width: 20px; height: 2px; background: #fff; border-radius: 2px; position: relative; transition: transform .25s, background .25s; }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+.burger span::before { top: -6px; } .burger span::after { top: 6px; }
+.nav.open .burger span { background: transparent; }
+.nav.open .burger span::before { transform: translateY(6px) rotate(45deg); }
+.nav.open .burger span::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* ===================== BUTTONS ===================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 13px 24px; border-radius: 11px; text-decoration: none; cursor: pointer; border: 0;
+  font: 700 15.5px/1.2 var(--font-body); transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
 }
+.btn .icon { font-size: 18px; }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,160,32,.35); }
+.btn-ghost { color: #fff; border: 1.5px solid rgba(255,255,255,.3); background: rgba(255,255,255,.02); }
+.btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--blue); transform: translateY(-2px); }
 
-/* ==================== HERO ==================== */
+/* ===================== HERO ===================== */
 .hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #0D1F33 0%, #1A3A5C 35%, #2E6DA4 100%);
-}
-
-.hero-bg-pattern {
-  position: absolute;
-  inset: 0;
-  opacity: 0.06;
-  background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px),
-    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px);
-}
-
-.hero-wave {
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 900px;
-  padding: 120px 60px 80px;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(232,160,32,0.15);
-  border: 1px solid rgba(232,160,32,0.3);
-  padding: 6px 16px;
-  border-radius: 40px;
-  color: var(--gold-light);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 28px;
-  animation: fadeInUp 0.8s ease both;
-}
-
-.hero-badge::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gold);
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.3); }
-}
-
-.hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(36px, 5.5vw, 64px);
-  color: white;
-  line-height: 1.1;
-  margin-bottom: 24px;
-  animation: fadeInUp 0.8s ease 0.15s both;
-}
-
-.hero h1 em {
-  font-style: italic;
-  color: var(--gold);
-}
-
-.hero-sub {
-  font-size: 18px;
-  color: rgba(255,255,255,0.7);
-  line-height: 1.7;
-  max-width: 620px;
-  margin-bottom: 36px;
-  animation: fadeInUp 0.8s ease 0.3s both;
-}
-
-.hero-partners {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
-  animation: fadeInUp 0.8s ease 0.45s both;
-}
-
-.hero-partners img {
-  height: 44px;
-  opacity: 0.8;
-  filter: brightness(0) invert(1);
-  transition: opacity 0.3s;
-}
-
-.hero-partners img:hover { opacity: 1; }
-
-.hero-partners .partner-divider {
-  width: 1px;
-  height: 36px;
-  background: rgba(255,255,255,0.2);
-}
-
-.hero-cta-row {
-  display: flex;
-  gap: 16px;
-  margin-top: 36px;
-  animation: fadeInUp 0.8s ease 0.5s both;
-  flex-wrap: wrap;
-}
-
-.btn-primary {
-  padding: 14px 32px;
-  background: var(--gold);
-  color: var(--navy);
-  border: none;
-  border-radius: 8px;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.3s;
-}
-
-.btn-primary:hover {
-  background: var(--gold-light);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(232,160,32,0.35);
-}
-
-.btn-outline {
-  padding: 14px 32px;
-  background: transparent;
-  color: white;
-  border: 1.5px solid rgba(255,255,255,0.3);
-  border-radius: 8px;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.3s;
-}
-
-.btn-outline:hover {
-  border-color: white;
-  background: rgba(255,255,255,0.08);
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Floating elements in hero */
-.hero-float {
-  position: absolute;
-  right: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 420px;
-  height: 420px;
-  opacity: 0.12;
-}
-
-.hero-float circle {
-  animation: floatOrbit 20s linear infinite;
-  transform-origin: 50% 50%;
-}
-
-@keyframes floatOrbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* ==================== SECTIONS ==================== */
-section {
-  padding: 100px 60px;
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 64px;
-}
-
-.section-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 12px;
-}
-
-.section-title {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 3.5vw, 44px);
-  color: var(--navy);
-  line-height: 1.15;
-  margin-bottom: 16px;
-}
-
-.section-subtitle {
-  font-size: 17px;
-  color: var(--gray-600);
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-/* ==================== ABOUT / MISSION ==================== */
-.about {
-  background: white;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  max-width: 1200px;
-  margin: 0 auto;
-  align-items: center;
-}
-
-.about-visual {
-  position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--navy), var(--blue));
-  padding: 48px;
-  min-height: 380px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.about-visual .stat-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-
-.stat-card {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 12px;
-  padding: 24px;
-  text-align: center;
-}
-
-.stat-number {
-  font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: 900;
-  color: var(--gold);
-  line-height: 1;
-}
-
-.stat-label {
-  font-size: 13px;
-  color: rgba(255,255,255,0.7);
-  margin-top: 6px;
-  line-height: 1.4;
-}
-
-.about-text h3 {
-  font-family: var(--font-display);
-  font-size: 32px;
-  color: var(--navy);
-  margin-bottom: 20px;
-  line-height: 1.2;
-}
-
-.about-text p {
-  font-size: 16px;
-  color: var(--gray-600);
-  margin-bottom: 16px;
-}
-
-.about-text .highlight-box {
-  background: var(--gray-100);
-  border-left: 4px solid var(--gold);
-  padding: 20px 24px;
-  border-radius: 0 8px 8px 0;
-  margin-top: 24px;
-}
-
-.highlight-box p {
-  font-size: 15px;
-  color: var(--navy);
-  font-weight: 600;
-  margin: 0;
-}
-
-/* ==================== PROGRAMME ==================== */
-.programme {
-  background: var(--cream);
-}
-
-.programme-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.course-card {
-  background: white;
-  border-radius: 12px;
-  padding: 28px;
-  border: 1px solid var(--gray-200);
-  transition: all 0.35s;
-  position: relative;
-  overflow: hidden;
-}
-
-.course-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
-  background: var(--blue);
-  transform: scaleY(0);
-  transition: transform 0.35s;
-  transform-origin: top;
-}
-
-.course-card:hover {
-  border-color: var(--blue);
-  box-shadow: 0 8px 32px rgba(46,109,164,0.1);
-  transform: translateY(-3px);
-}
-
-.course-card:hover::before { transform: scaleY(1); }
-
-.course-card.specialization::before { background: var(--gold); }
-.course-card.methodology::before { background: #6B8E5A; }
-
-.course-number {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--gray-400);
-  margin-bottom: 8px;
-}
-
-.course-type {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  padding: 3px 10px;
-  border-radius: 4px;
-  margin-bottom: 12px;
-}
-
-.type-fondamental { background: rgba(46,109,164,0.1); color: var(--blue); }
-.type-specialisation { background: rgba(232,160,32,0.12); color: var(--gold); }
-.type-methodologie { background: rgba(107,142,90,0.12); color: #6B8E5A; }
-
-.course-title {
-  font-family: var(--font-display);
-  font-size: 18px;
-  color: var(--navy);
-  line-height: 1.3;
-  margin-bottom: 10px;
-}
-
-.course-tools {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.tool-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  background: var(--gray-100);
-  color: var(--gray-600);
-  padding: 3px 8px;
-  border-radius: 4px;
-}
-
-/* ==================== RESEARCH AXES ==================== */
-.research {
-  background: linear-gradient(135deg, #0D1F33 0%, #1A3A5C 60%, #234B73 100%);
-  color: white;
-}
-
-.research .section-label { color: var(--gold); }
-.research .section-title { color: white; }
-.research .section-subtitle { color: rgba(255,255,255,0.6); }
-
-.axes-container {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.axis-card {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 14px;
-  padding: 32px 36px;
-  display: grid;
-  grid-template-columns: 60px 1fr;
-  gap: 24px;
-  align-items: start;
-  transition: all 0.35s;
-  cursor: default;
-}
-
-.axis-card:hover {
-  background: rgba(255,255,255,0.07);
-  border-color: rgba(232,160,32,0.3);
-  transform: translateX(6px);
-}
-
-.axis-number {
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 900;
-  color: var(--gold);
-  line-height: 1;
-}
-
-.axis-title {
-  font-family: var(--font-display);
-  font-size: 20px;
-  color: white;
-  margin-bottom: 10px;
-  line-height: 1.3;
-}
-
-.axis-desc {
-  font-size: 15px;
-  color: rgba(255,255,255,0.6);
-  line-height: 1.6;
-}
-
-/* ==================== PARTNERS ==================== */
-.partners {
-  background: white;
-}
-
-.partners-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 28px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.partner-card {
-  background: var(--cream);
-  border-radius: 12px;
-  padding: 32px 24px;
-  text-align: center;
-  border: 1px solid var(--gray-200);
-  transition: all 0.3s;
-}
-
-.partner-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
-}
-
-.partner-card img {
-  max-height: 56px;
-  max-width: 160px;
-  margin-bottom: 16px;
-  object-fit: contain;
-}
-
-.partner-card h4 {
-  font-family: var(--font-display);
-  font-size: 16px;
-  color: var(--navy);
-  margin-bottom: 6px;
-}
-
-.partner-card p {
-  font-size: 13px;
-  color: var(--gray-600);
-  line-height: 1.5;
-}
-
-/* ==================== SOFTWARE ==================== */
-.software {
-  background: var(--cream);
-}
-
-.software-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 20px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.software-card {
-  background: white;
-  border-radius: 10px;
-  padding: 24px 20px;
-  text-align: center;
-  border: 1px solid var(--gray-200);
-  transition: all 0.3s;
-}
-
-.software-card:hover {
-  border-color: var(--blue);
-  box-shadow: 0 4px 20px rgba(46,109,164,0.08);
-}
-
-.sw-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--navy), var(--blue));
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 700;
-  margin: 0 auto 14px;
-}
-
-.software-card h4 {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 4px;
-}
-
-.software-card p {
-  font-size: 12px;
-  color: var(--gray-600);
-}
-
-/* ==================== CONTACT / CTA ==================== */
-.cta-section {
-  background: linear-gradient(135deg, var(--navy), var(--blue));
-  text-align: center;
-  padding: 80px 60px;
-}
-
-.cta-section h2 {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 3vw, 40px);
-  color: white;
-  margin-bottom: 16px;
-}
-
-.cta-section p {
-  color: rgba(255,255,255,0.7);
-  font-size: 17px;
-  max-width: 540px;
-  margin: 0 auto 32px;
-}
-
-.contact-emails {
-  display: flex;
-  gap: 24px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.contact-email {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15);
-  padding: 12px 20px;
-  border-radius: 10px;
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  transition: all 0.3s;
-}
-
-.contact-email:hover {
-  background: rgba(255,255,255,0.14);
-  border-color: var(--gold);
-}
-
-.contact-email .email-role {
-  font-size: 11px;
-  color: var(--gold);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-/* ==================== FOOTER ==================== */
-footer {
-  background: #0D1520;
-  padding: 48px 60px 28px;
-  color: rgba(255,255,255,0.4);
-}
-
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  flex-wrap: wrap;
-  gap: 32px;
-  margin-bottom: 32px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-
-.footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.footer-brand span {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
-  color: rgba(255,255,255,0.7);
-}
-
-.footer-links {
-  display: flex;
-  gap: 40px;
-}
-
-.footer-links a {
-  color: rgba(255,255,255,0.4);
-  text-decoration: none;
-  font-size: 14px;
-  transition: color 0.3s;
-}
-
-.footer-links a:hover { color: var(--gold); }
-
-.footer-bottom {
-  text-align: center;
-  font-size: 13px;
-}
-
-.footer-bottom .mrif-note {
-  font-size: 12px;
-  color: rgba(255,255,255,0.25);
-  margin-top: 8px;
-}
-
-/* ==================== ANIMATIONS ==================== */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ==================== RESPONSIVE ==================== */
-@media (max-width: 900px) {
-  section { padding: 64px 24px; }
-  nav { padding: 12px 20px; }
-  .nav-links { display: none; }
-  .hamburger { display: flex; }
-  .nav-links.open {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background: rgba(26,58,92,0.97);
-    padding: 20px;
-    gap: 16px;
+  position: relative; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(1200px 600px at 85% 10%, rgba(74,159,212,.35), transparent 60%),
+    radial-gradient(900px 500px at 0% 100%, rgba(232,160,32,.12), transparent 60%),
+    linear-gradient(140deg, var(--navy-deep) 0%, #16324F 45%, #24578A 100%);
+  padding: calc(var(--nav-h) + 72px) 28px 150px;
+}
+.hero::before { /* contour-line texture */
+  content: ""; position: absolute; inset: 0; opacity: .09; pointer-events: none;
+  background-image: repeating-radial-gradient(circle at 78% 38%, transparent 0 22px, rgba(255,255,255,.9) 22px 23px);
+  mask-image: radial-gradient(closest-side at 78% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side at 78% 40%, #000 30%, transparent 100%);
+}
+.hero-grid { position: relative; z-index: 2; max-width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
+.badge {
+  display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 99px;
+  background: rgba(232,160,32,.13); border: 1px solid rgba(232,160,32,.35); color: var(--gold-light);
+  font-size: 12.5px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; margin-bottom: 26px;
+}
+.badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(232,160,32,.6); animation: ping 2.2s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(232,160,32,.55); } 80%,100% { box-shadow: 0 0 0 10px rgba(232,160,32,0); } }
+.hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(38px, 5.4vw, 66px); line-height: 1.06; letter-spacing: -.5px; margin-bottom: 22px; }
+.hero h1 em { font-style: italic; font-weight: 600; color: var(--gold); }
+.hero-sub { font-size: 19px; color: rgba(255,255,255,.76); max-width: 600px; margin-bottom: 34px; }
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+.hero-logos { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.hero-logos img { height: 40px; width: auto; opacity: .85; filter: brightness(0) invert(1); }
+.hero-logos .chcl { height: 54px; opacity: .95; }
+.hero-logos .sep { width: 1px; height: 30px; background: rgba(255,255,255,.2); }
+
+.follow-card {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-radius: 22px; padding: 30px; box-shadow: 0 30px 60px rgba(0,0,0,.25);
+}
+.follow-card h2 { font-family: var(--font-display); font-size: 26px; margin-bottom: 6px; }
+.follow-card > p { color: rgba(255,255,255,.7); font-size: 15.5px; margin-bottom: 22px; }
+.follow-list { display: grid; gap: 10px; }
+.follow-item {
+  display: flex; align-items: center; gap: 14px; text-decoration: none; color: #fff;
+  padding: 13px 16px; border-radius: 13px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
+  transition: background .2s, transform .2s, border-color .2s;
+}
+.follow-item:hover { background: rgba(255,255,255,.12); transform: translateX(4px); border-color: rgba(255,255,255,.2); }
+.follow-item .ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; flex: none; }
+.follow-item strong { display: block; font-size: 15.5px; }
+.follow-item small { display: block; font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.35; }
+.follow-item .arrow { margin-left: auto; opacity: .5; font-size: 18px; }
+.ico-yt { background: #FF0033; } .ico-li { background: #0A66C2; } .ico-fb { background: #1877F2; } .ico-mail { background: var(--gold); color: var(--navy); }
+
+.hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 90px; z-index: 3; }
+
+/* ===================== SECTIONS ===================== */
+section { padding: 104px 28px; }
+.head { text-align: center; max-width: 760px; margin: 0 auto 56px; }
+.eyebrow { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.title { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; color: var(--navy); margin-bottom: 14px; letter-spacing: -.3px; }
+.lead { font-size: 18px; color: var(--gray-600); }
+.on-dark .title { color: #fff; } .on-dark .lead { color: rgba(255,255,255,.65); }
+
+/* ===================== MISSION ===================== */
+.about { background: var(--paper); }
+.about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+.about-text h2 { font-family: var(--font-display); font-size: clamp(28px, 3vw, 38px); line-height: 1.18; color: var(--navy); margin-bottom: 20px; }
+.about-text p { color: var(--gray-600); margin-bottom: 16px; }
+.note { margin-top: 24px; padding: 20px 24px; border-radius: 0 12px 12px 0; background: var(--gray-100); border-left: 4px solid var(--gold); color: var(--navy); font-weight: 600; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 28px; border-radius: 22px; background: linear-gradient(140deg, var(--navy), var(--blue)); box-shadow: var(--shadow-md); }
+.stat { padding: 26px 18px; text-align: center; border-radius: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); }
+.stat b { display: block; font-family: var(--font-display); font-size: 44px; line-height: 1; color: var(--gold); }
+.stat span { display: block; margin-top: 8px; font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.35; }
+
+/* ===================== PROGRAMME ===================== */
+.programme { background: var(--cream); }
+.filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: -24px 0 36px; }
+.chip {
+  border: 1px solid var(--line); background: var(--paper); color: var(--gray-600); cursor: pointer;
+  padding: 9px 16px; border-radius: 99px; font: 600 14.5px/1 var(--font-body); transition: all .2s;
+}
+.chip:hover { border-color: var(--blue); color: var(--blue); }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+.course {
+  position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px 24px 22px; transition: transform .25s, box-shadow .25s, border-color .25s; overflow: hidden;
+}
+.course::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--blue); }
+.course[data-block="spec"]::before { background: var(--gold); }
+.course[data-block="method"]::before { background: var(--green); }
+.course:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: transparent; }
+.course.hide { display: none !important; }
+.course-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.num { font-family: var(--font-mono); font-size: 13px; color: var(--gray-400); }
+.tag { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; }
+.t-core { background: rgba(46,109,164,.1); color: var(--blue); }
+.t-spec { background: rgba(232,160,32,.14); color: #A86F0A; }
+.t-method { background: rgba(94,138,78,.14); color: var(--green); }
+.course h3 { font-family: var(--font-display); font-size: 19px; line-height: 1.3; color: var(--navy); margin-bottom: 14px; font-weight: 700; }
+.tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.tools span { font-family: var(--font-mono); font-size: 11.5px; background: var(--gray-100); color: var(--gray-600); padding: 3px 8px; border-radius: 5px; }
+.course.thesis { background: linear-gradient(140deg, var(--navy), var(--blue)); border: 0; color: #fff; }
+.course.thesis::before { background: var(--gold); }
+.course.thesis h3 { color: #fff; }
+.course.thesis .num { color: var(--gold); }
+.course.thesis .tag { background: rgba(232,160,32,.2); color: var(--gold-light); }
+.course.thesis .tools span { background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); }
+.course.thesis { grid-column: 1 / -1; display: flex; align-items: center; gap: 28px; padding: 26px 30px; }
+.course.thesis .course-top { margin: 0; gap: 14px; justify-content: flex-start; }
+.course.thesis h3 { margin: 0; font-size: 22px; flex: 1; }
+@media (max-width: 640px) { .course.thesis { flex-direction: column; align-items: flex-start; gap: 12px; } .course.thesis h3 { font-size: 19px; } }
+
+/* ===================== RESEARCH ===================== */
+.research { background: linear-gradient(140deg, var(--navy-deep) 0%, var(--navy) 60%, #234B73 100%); color: #fff; }
+.axes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.axis {
+  grid-column: span 2; padding: 30px 28px; border-radius: var(--radius);
+  background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); transition: background .25s, border-color .25s, transform .25s;
+}
+.axis:nth-child(4), .axis:nth-child(5) { grid-column: span 3; }
+.axis:hover { background: rgba(255,255,255,.08); border-color: rgba(232,160,32,.4); transform: translateY(-3px); }
+.axis.star { border-color: rgba(232,160,32,.45); background: linear-gradient(160deg, rgba(232,160,32,.12), rgba(255,255,255,.03)); }
+.axis-n { font-family: var(--font-display); font-size: 40px; font-weight: 800; color: var(--gold); line-height: 1; margin-bottom: 16px; }
+.axis h3 { font-family: var(--font-display); font-size: 20px; line-height: 1.3; margin-bottom: 10px; }
+.axis p { font-size: 15.5px; color: rgba(255,255,255,.66); line-height: 1.6; }
+
+/* ===================== TEAM ===================== */
+.team { background: var(--paper); }
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 280px)); justify-content: center; gap: 20px; }
+.person {
+  background: var(--cream); border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px 24px;
+  text-align: center; display: flex; flex-direction: column; align-items: center; transition: transform .25s, box-shadow .25s;
+}
+.person:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.avatar {
+  width: 108px; height: 108px; border-radius: 50%; margin-bottom: 18px; object-fit: cover;
+  border: 4px solid var(--paper); box-shadow: 0 0 0 2px var(--gold), var(--shadow-sm);
+  display: grid; place-items: center; font-family: var(--font-display); font-size: 36px; font-weight: 700; color: #fff;
+  background: linear-gradient(140deg, var(--navy), var(--sky));
+}
+.person h3 { font-family: var(--font-display); font-size: 20px; color: var(--navy); line-height: 1.25; }
+.person .role { font-size: 14.5px; font-weight: 700; color: var(--blue); margin-top: 4px; }
+.person .aff { font-size: 14.5px; color: var(--gray-600); margin-top: 2px; }
+.person .focus { font-size: 14px; color: var(--gray-600); margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); width: 100%; }
+.person-links { display: flex; gap: 6px; margin-top: 16px; }
+.person-links a { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--paper); border: 1px solid var(--line); color: var(--navy); font-size: 16px; transition: all .2s; text-decoration: none; }
+.person-links a:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.person.join { background: transparent; border: 2px dashed #CFC6B8; justify-content: center; }
+.person.join .avatar { background: var(--gray-100); color: var(--gold); box-shadow: none; border-color: transparent; font-size: 44px; }
+.person.join p { font-size: 15px; color: var(--gray-600); margin: 8px 0 18px; }
+
+/* ===================== MEDIA ===================== */
+.media { background: var(--cream); }
+.media-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: stretch; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.confluences { position: relative; color: #fff; padding: 40px 36px; border: 0;
+  background: radial-gradient(600px 300px at 100% 0%, rgba(74,159,212,.4), transparent 60%), linear-gradient(140deg, var(--navy-deep), var(--navy) 55%, #275C91);
+  display: flex; flex-direction: column; }
+.confluences .kicker { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 1.2px; color: var(--gold-light); text-transform: uppercase; margin-bottom: 14px; }
+.confluences h3 { font-family: var(--font-display); font-size: clamp(28px, 3vw, 38px); line-height: 1.1; margin-bottom: 16px; }
+.confluences h3 em { color: var(--gold); font-style: italic; font-weight: 600; }
+.confluences p { color: rgba(255,255,255,.75); margin-bottom: 22px; }
+.facts { list-style: none; display: grid; gap: 10px; margin-bottom: 28px; }
+.facts li { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; color: rgba(255,255,255,.85); }
+.facts li::before { content: ""; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+.confluences .btn { align-self: flex-start; margin-top: auto; }
+.media-side { display: grid; gap: 22px; grid-template-rows: auto 1fr; }
+.video { position: relative; aspect-ratio: 16 / 9; background: #0b1622; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.video-play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; cursor: pointer; background: linear-gradient(0deg, rgba(0,0,0,.35), rgba(0,0,0,.05)); }
+.video-play span { width: 76px; height: 54px; border-radius: 14px; background: #FF0033; display: grid; place-items: center; color: #fff; font-size: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .2s; }
+.video-play:hover span { transform: scale(1.08); }
+.channel { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 30px; min-height: 220px;
+  background: linear-gradient(140deg, #1b0b0f, #3d0d18 60%, #64121f); color: #fff; }
+.channel .yt { font-size: 46px; color: #FF0033; margin-bottom: 8px; }
+.channel h4 { font-family: var(--font-display); font-size: 24px; }
+.channel p { color: rgba(255,255,255,.72); font-size: 15.5px; margin-bottom: 14px; }
+.channel .btn { align-self: flex-start; background: #FF0033; color: #fff; }
+.channel .btn:hover { background: #e0002d; transform: translateY(-2px); }
+.socials-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.social-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; text-decoration: none; color: var(--ink); transition: transform .25s, box-shadow .25s; }
+.social-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.social-card .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 22px; }
+.social-card strong { font-size: 17px; color: var(--navy); }
+.social-card small { font-size: 14px; color: var(--gray-600); line-height: 1.45; }
+.social-card .go { margin-top: auto; font-weight: 700; font-size: 14.5px; color: var(--blue); }
+
+/* ===================== SOFTWARE ===================== */
+.software { background: var(--paper); }
+.sw-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.sw { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 18px; text-align: center; transition: transform .25s, border-color .25s; }
+.sw:hover { transform: translateY(-3px); border-color: var(--blue); }
+.sw-ic { width: 50px; height: 50px; margin: 0 auto 14px; border-radius: 12px; display: grid; place-items: center; color: #fff; font: 700 15px var(--font-mono); background: linear-gradient(140deg, var(--navy), var(--blue)); }
+.sw h3 { font-size: 16px; color: var(--navy); margin-bottom: 4px; }
+.sw p { font-size: 13.5px; color: var(--gray-600); line-height: 1.45; }
+
+/* ===================== PARTNERS ===================== */
+.partners { background: var(--cream); }
+.p-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.partner { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 22px; text-align: center; transition: transform .25s, box-shadow .25s; }
+.partner:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.partner .logo { height: 60px; display: grid; place-items: center; margin-bottom: 14px; }
+.partner .logo img { max-height: 56px; max-width: 150px; object-fit: contain; }
+.partner .logo span { font-family: var(--font-display); font-size: 23px; font-weight: 700; color: var(--navy); }
+.partner h3 { font-size: 15.5px; color: var(--navy); margin-bottom: 6px; line-height: 1.35; }
+.partner p { font-size: 14px; color: var(--gray-600); line-height: 1.5; }
+
+.funding { margin-top: 48px; display: grid; grid-template-columns: 1.4fr auto auto; gap: 18px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 28px 32px; }
+.funding .eyebrow { margin-bottom: 6px; }
+.funding h3 { font-family: var(--font-display); font-size: 22px; color: var(--navy); line-height: 1.25; }
+.funding p { font-size: 14.5px; color: var(--gray-600); margin-top: 4px; }
+.amount { text-align: center; padding: 14px 24px; border-radius: 12px; background: var(--gray-100); }
+.amount small { display: block; font-size: 12.5px; font-weight: 700; color: var(--gray-600); }
+.amount b { font-family: var(--font-display); font-size: 26px; color: var(--navy); }
+
+/* ===================== CONTACT ===================== */
+.contact { position: relative; color: #fff; text-align: center;
+  background: radial-gradient(800px 400px at 50% 0%, rgba(74,159,212,.35), transparent 60%), linear-gradient(140deg, var(--navy-deep), var(--navy) 55%, var(--blue)); }
+.contact .title { color: #fff; }
+.contact .lead { color: rgba(255,255,255,.72); }
+.mail-main {
+  display: inline-flex; align-items: center; gap: 16px; text-decoration: none; color: var(--navy);
+  background: #fff; padding: 18px 26px 18px 18px; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  transition: transform .2s; margin-bottom: 28px; text-align: left;
+}
+.mail-main:hover { transform: translateY(-3px); }
+.mail-main .ico { width: 52px; height: 52px; border-radius: 13px; background: var(--gold); display: grid; place-items: center; font-size: 24px; color: var(--navy); }
+.mail-main small { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gray-600); }
+.mail-main strong { font-size: clamp(18px, 2.4vw, 24px); }
+.coords { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+.coord { text-decoration: none; color: #fff; padding: 12px 20px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); font-size: 15px; transition: background .2s, border-color .2s; text-align: left; }
+.coord:hover { background: rgba(255,255,255,.13); border-color: var(--gold); }
+.coord small { display: block; font-size: 11.5px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .6px; }
+.social-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.social-btns a { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 11px; text-decoration: none; color: #fff; font-weight: 700; font-size: 15px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); transition: all .2s; }
+.social-btns a .icon { font-size: 18px; }
+.social-btns a:hover { transform: translateY(-2px); }
+.social-btns a.yt:hover { background: #FF0033; border-color: #FF0033; }
+.social-btns a.li:hover { background: #0A66C2; border-color: #0A66C2; }
+.social-btns a.fb:hover { background: #1877F2; border-color: #1877F2; }
+
+/* ===================== FOOTER ===================== */
+footer { background: #0D1F35; color: rgba(255,255,255,.55); padding: 56px 28px 30px; font-size: 15px; }
+.f-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.f-brand img { height: 110px; width: auto; margin-bottom: 16px; }
+.f-brand p { font-size: 14.5px; max-width: 360px; }
+footer h4 { color: #fff; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 14px; }
+footer ul { list-style: none; display: grid; gap: 8px; }
+footer a { color: rgba(255,255,255,.6); text-decoration: none; transition: color .2s; }
+footer a:hover { color: var(--gold); }
+.f-social { display: flex; gap: 8px; margin-top: 16px; }
+.f-social a { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,.06); font-size: 17px; }
+.f-social a:hover { background: rgba(255,255,255,.14); color: #fff; }
+.f-inst { display: flex; align-items: center; justify-content: center; gap: 44px; flex-wrap: wrap; padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+.f-inst img { height: 50px; width: auto; opacity: .8; transition: opacity .2s; }
+.f-inst img:hover { opacity: 1; }
+.f-inst .inrs { height: 40px; filter: brightness(0) invert(1); }
+.f-bottom { padding-top: 24px; text-align: center; font-size: 13.5px; }
+.f-bottom .mrif { font-size: 12.5px; color: rgba(255,255,255,.35); margin-top: 6px; }
+
+/* ===================== TO TOP ===================== */
+.to-top { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 12px; border: 0; cursor: pointer; z-index: 900;
+  background: var(--navy); color: #fff; box-shadow: var(--shadow-md); font-size: 20px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: all .3s; }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: var(--blue); }
+
+/* ===================== REVEAL ===================== */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+html:not(.js) .reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1180px) {
+  .nav-social { display: none; }
+  .sw-grid { grid-template-columns: repeat(3, 1fr); }
+  .p-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 1020px) {
+  .burger { display: grid; }
+  .nav-links {
+    position: fixed; top: var(--nav-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 2px;
+    padding: 14px 20px 22px; background: rgba(13,31,51,.98); border-bottom: 1px solid rgba(255,255,255,.08);
+    transform: translateY(-8px); opacity: 0; visibility: hidden; transition: all .25s;
   }
-  .hero-content { padding: 100px 24px 60px; }
-  .hero-float { display: none; }
-  .about-grid { grid-template-columns: 1fr; }
-  .lang-switcher { top: 12px; right: 60px; }
-  .hero-partners img { height: 32px; }
-  .cta-section { padding: 60px 24px; }
-  footer { padding: 36px 24px 20px; }
-  .footer-top { flex-direction: column; }
+  .nav.open .nav-links { transform: none; opacity: 1; visibility: visible; }
+  .nav-links a { padding: 12px 14px; font-size: 17px; }
+  .nav-links a.active { box-shadow: inset 3px 0 0 var(--gold); border-radius: 8px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .axes { grid-template-columns: 1fr 1fr; }
+  .axis, .axis:nth-child(4), .axis:nth-child(5) { grid-column: span 1; }
+  .axis.star { grid-column: span 2; }
+  .media-grid { grid-template-columns: 1fr; }
+  .funding { grid-template-columns: 1fr 1fr; }
+  .funding > div:first-child { grid-column: 1 / -1; }
+  .f-grid { grid-template-columns: 1fr 1fr; }
+  .f-brand { grid-column: 1 / -1; }
 }
-
-@media (max-width: 480px) {
-  .hero h1 { font-size: 28px; }
-  .programme-grid { grid-template-columns: 1fr; }
-  .software-grid { grid-template-columns: 1fr 1fr; }
-  .contact-emails { flex-direction: column; align-items: center; }
+@media (max-width: 640px) {
+  :root { --nav-h: 64px; }
+  body { font-size: 16px; }
+  section { padding: 72px 18px; }
+  .nav-inner { padding: 0 14px; gap: 10px; }
+  .brand-text small { display: none; }
+  .brand img { height: 36px; }
+  .lang button { padding: 7px 8px; }
+  .hero { padding: calc(var(--nav-h) + 44px) 18px 120px; }
+  .hero-sub { font-size: 17px; }
+  .hero-cta .btn { flex: 1 1 auto; }
+  .follow-card { padding: 22px; }
+  .stats { padding: 16px; gap: 12px; }
+  .stat b { font-size: 36px; }
+  .axes { grid-template-columns: 1fr; }
+  .axis.star { grid-column: span 1; }
+  .sw-grid { grid-template-columns: 1fr 1fr; }
+  .p-grid { grid-template-columns: 1fr; }
+  .socials-row { grid-template-columns: 1fr; }
+  .confluences { padding: 30px 24px; }
+  .mail-main { padding: 14px 18px 14px 14px; gap: 12px; }
+  .mail-main .ico { width: 44px; height: 44px; }
+  .f-grid { grid-template-columns: 1fr; }
+  .filters { margin-top: -28px; }
+  .hero-logos .chcl { height: 46px; }
+  .f-inst { gap: 24px; }
+  .f-inst img { height: 40px; }
+  .f-inst .inrs { height: 32px; }
+  .f-brand img { height: 90px; }
 }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<!-- LANGUAGE SWITCHER -->
-<div class="lang-switcher">
-  <button class="lang-btn active" onclick="setLang('fr')">FR</button>
-  <button class="lang-btn" onclick="setLang('en')">EN</button>
-  <button class="lang-btn" onclick="setLang('ht')">KR</button>
-</div>
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-7.4 5.55a1 1 0 0 1-1.2 0L4 7.2zM5.67 7 12 11.75 18.33 7H5.67z"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-6 9.18v4L12 20l6-3.82v-4L12 15.5l-6-3.32z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l4.29-4.3H4a1 1 0 1 1 0-2h13.59l-4.3-4.3a1 1 0 0 1 0-1.4z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M11.3 4.3a1 1 0 0 1 1.4 0l7 7a1 1 0 0 1-1.4 1.4L13 7.41V19a1 1 0 1 1-2 0V7.41L5.7 12.7a1 1 0 0 1-1.4-1.4l7-7z"/></symbol>
+</svg>
 
-<!-- NAVIGATION -->
-<nav id="mainNav">
-  <a href="#" class="nav-logo">
-    <svg width="36" height="36" viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="navDrop" x1="10%" y1="0%" x2="90%" y2="100%">
-          <stop offset="0%" stop-color="#4A9FD4"/>
-          <stop offset="100%" stop-color="#E8A020"/>
-        </linearGradient>
-      </defs>
-      <path d="M72 5 C72 5 24 54 24 82 C24 109 46 130 72 130 C98 130 120 109 120 82 C120 54 72 5 72 5Z" fill="url(#navDrop)"/>
-      <path d="M20 88 Q30 74 40 88 Q50 102 60 88 Q70 74 80 88 Q90 102 100 88 Q110 74 120 88" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="3.5" stroke-linecap="round" clip-path="url(#navDropClip)"/>
-    </svg>
-    <span class="nav-logo-text">LHH</span>
-  </a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about" data-lang="fr">Mission</a><a href="#about" data-lang="en">Mission</a><a href="#about" data-lang="ht">Misyon</a></li>
-    <li><a href="#programme" data-lang="fr">Programme</a><a href="#programme" data-lang="en">Program</a><a href="#programme" data-lang="ht">Pwogram</a></li>
-    <li><a href="#research" data-lang="fr">Recherche</a><a href="#research" data-lang="en">Research</a><a href="#research" data-lang="ht">Rechèch</a></li>
-    <li><a href="#software" data-lang="fr">Logiciels</a><a href="#software" data-lang="en">Software</a><a href="#software" data-lang="ht">Lojisyèl</a></li>
-    <li><a href="#partners" data-lang="fr">Partenaires</a><a href="#partners" data-lang="en">Partners</a><a href="#partners" data-lang="ht">Patnè</a></li>
-    <li><a href="#contact" data-lang="fr">Contact</a><a href="#contact" data-lang="en">Contact</a><a href="#contact" data-lang="ht">Kontak</a></li>
-  </ul>
-  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<a class="skip" href="#main"><span data-lang="fr">Aller au contenu</span><span data-lang="en">Skip to content</span><span data-lang="ht">Ale nan kontni an</span></a>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-bg-pattern"></div>
+<!-- ============ NAVIGATION ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="LHH — accueil">
+      <img src="assets/logos/LHH_icon_2026_dark.png" alt="" width="37" height="42">
+      <span class="brand-text">
+        <strong>LHH</strong>
+        <small>UEH · CHCL</small>
+      </span>
+    </a>
 
-  <div class="hero-content">
-    <!-- FR -->
-    <div data-lang="fr">
-      <div class="hero-badge">UEH-CHCL · INRS Québec · Phase Pilote 2025–2027</div>
-      <h1>Laboratoire d'Hydraulique<br>et d'<em>Hydroinformatique</em></h1>
-      <p class="hero-sub">Premier programme de maîtrise en hydraulique et hydroinformatique en Haïti — former la prochaine génération d'ingénieurs et de scientifiques spécialisés dans la gestion durable de l'eau et l'adaptation aux changements climatiques.</p>
-    </div>
-    <!-- EN -->
-    <div data-lang="en">
-      <div class="hero-badge">UEH-CHCL · INRS Québec · Pilot Phase 2025–2027</div>
-      <h1>Laboratory of Hydraulics<br>and <em>Hydroinformatics</em></h1>
-      <p class="hero-sub">Haiti's first master's program in hydraulics and hydroinformatics — training the next generation of engineers and scientists specialized in sustainable water management and climate change adaptation.</p>
-    </div>
-    <!-- HT -->
-    <div data-lang="ht">
-      <div class="hero-badge">UEH-CHCL · INRS Kebèk · Faz Pilòt 2025–2027</div>
-      <h1>Laboratwa Idwolik<br>ak <em>Idwoenfoòmatik</em></h1>
-      <p class="hero-sub">Premye pwogram metriz nan idwolik ak idwoenfoòmatik ann Ayiti — fòme pwochen jenerasyon enjenyè ak syantifik ki espesyalize nan jesyon dirab dlo ak adaptasyon nan chanjman klimatik.</p>
-    </div>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about"><span data-lang="fr">Mission</span><span data-lang="en">Mission</span><span data-lang="ht">Misyon</span></a></li>
+        <li><a href="#programme"><span data-lang="fr">Programme</span><span data-lang="en">Program</span><span data-lang="ht">Pwogram</span></a></li>
+        <li><a href="#research"><span data-lang="fr">Recherche</span><span data-lang="en">Research</span><span data-lang="ht">Rechèch</span></a></li>
+        <li><a href="#team"><span data-lang="fr">Équipe</span><span data-lang="en">Team</span><span data-lang="ht">Ekip</span></a></li>
+        <li><a href="#media"><span data-lang="fr">Médias</span><span data-lang="en">Media</span><span data-lang="ht">Medya</span></a></li>
+        <li><a href="#partners"><span data-lang="fr">Partenaires</span><span data-lang="en">Partners</span><span data-lang="ht">Patnè</span></a></li>
+        <li><a href="#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span><span data-lang="ht">Kontak</span></a></li>
+      </ul>
+    </nav>
 
-    <div class="hero-partners">
-      <img src="Logo_UEH-CHCL_jpg.jpeg" alt="UEH-CHCL" style="border-radius:50%; height:48px;">
-      <div class="partner-divider"></div>
-      <img src="Logo-INRS-horizontal-1024x622.png" alt="INRS" style="height:36px; border-radius:4px;">
-      <div class="partner-divider"></div>
-      <img src="LogoUEH2.png" alt="UEH" style="height:36px;">
-    </div>
-
-    <div class="hero-cta-row">
-      <a href="#programme" class="btn-primary" data-lang="fr">Découvrir le programme ↓</a>
-      <a href="#programme" class="btn-primary" data-lang="en">Explore the program ↓</a>
-      <a href="#programme" class="btn-primary" data-lang="ht">Dekouvri pwogram nan ↓</a>
-
-      <a href="#contact" class="btn-outline" data-lang="fr">Nous contacter</a>
-      <a href="#contact" class="btn-outline" data-lang="en">Contact us</a>
-      <a href="#contact" class="btn-outline" data-lang="ht">Kontakte nou</a>
+    <div class="nav-tools">
+      <div class="nav-social">
+        <a data-social="youtube" href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"/></svg></a>
+        <a data-social="linkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+        <a data-social="facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon"><use href="#i-facebook"/></svg></a>
+      </div>
+      <div class="lang" role="group" aria-label="Langue / Language / Lang">
+        <button type="button" data-set-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-set-lang="ht" aria-pressed="false">KR</button>
+      </div>
+      <button class="burger" id="burger" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Menu"><span></span></button>
     </div>
   </div>
+</header>
 
-  <!-- Decorative floating circles -->
-  <svg class="hero-float" viewBox="0 0 400 400">
-    <circle cx="200" cy="200" r="180" fill="none" stroke="rgba(232,160,32,0.3)" stroke-width="1" stroke-dasharray="8 12"/>
-    <circle cx="200" cy="200" r="130" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" stroke-dasharray="4 8"/>
-    <circle cx="200" cy="200" r="80" fill="none" stroke="rgba(232,160,32,0.2)" stroke-width="1.5"/>
-    <circle cx="200" cy="80" r="5" fill="rgba(232,160,32,0.6)"/>
-    <circle cx="320" cy="200" r="4" fill="rgba(255,255,255,0.4)"/>
-    <circle cx="200" cy="320" r="6" fill="rgba(74,159,212,0.5)"/>
-  </svg>
+<main id="main">
 
-  <!-- Hero wave bottom -->
-  <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
-    <path d="M0 40 C360 90 720 10 1080 50 C1260 70 1380 60 1440 40 L1440 100 L0 100Z" fill="var(--white)"/>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <div class="badge">
+        <span data-lang="fr">UEH-CHCL · INRS Québec · Phase pilote 2025–2027</span>
+        <span data-lang="en">UEH-CHCL · INRS Québec · Pilot phase 2025–2027</span>
+        <span data-lang="ht">UEH-CHCL · INRS Kebèk · Faz pilòt 2025–2027</span>
+      </div>
+      <h1>
+        <span data-lang="fr">Laboratoire d'Hydraulique et d'<em>Hydroinformatique</em></span>
+        <span data-lang="en">Laboratory of Hydraulics and <em>Hydroinformatics</em></span>
+        <span data-lang="ht">Laboratwa Idwolik ak <em>Idwoenfoòmatik</em></span>
+      </h1>
+      <p class="hero-sub">
+        <span data-lang="fr">Premier programme de maîtrise en hydraulique et hydroinformatique en Haïti — former la prochaine génération d'ingénieurs et de scientifiques spécialisés dans la gestion durable de l'eau et l'adaptation aux changements climatiques.</span>
+        <span data-lang="en">Haiti's first master's program in hydraulics and hydroinformatics — training the next generation of engineers and scientists specialized in sustainable water management and climate change adaptation.</span>
+        <span data-lang="ht">Premye pwogram metriz nan idwolik ak idwoenfoòmatik ann Ayiti — fòme pwochen jenerasyon enjenyè ak syantifik ki espesyalize nan jesyon dirab dlo ak adaptasyon nan chanjman klimatik.</span>
+      </p>
+      <div class="hero-cta">
+        <a href="#programme" class="btn btn-gold">
+          <span data-lang="fr">Découvrir le programme</span><span data-lang="en">Explore the program</span><span data-lang="ht">Dekouvri pwogram nan</span>
+          <svg class="icon"><use href="#i-arrow"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost"><span data-lang="fr">Nous contacter</span><span data-lang="en">Contact us</span><span data-lang="ht">Kontakte nou</span></a>
+      </div>
+      <div class="hero-logos">
+        <img class="chcl" src="assets/logos/CHCL_logo_blanc.png" alt="Campus Henry Christophe de l'UEH — Université d'État d'Haïti">
+        <span class="sep"></span>
+        <img src="Logo-INRS-horizontal-1024x622.png" alt="INRS">
+      </div>
+    </div>
+
+    <aside class="follow-card" aria-labelledby="followTitle">
+      <h2 id="followTitle"><span data-lang="fr">Suivez le LHH</span><span data-lang="en">Follow the LHH</span><span data-lang="ht">Swiv LHH</span></h2>
+      <p>
+        <span data-lang="fr">Séminaires, actualités, formations et appels — sur nos réseaux.</span>
+        <span data-lang="en">Seminars, news, training and calls — on our channels.</span>
+        <span data-lang="ht">Seminè, nouvèl, fòmasyon ak apèl — sou rezo nou yo.</span>
+      </p>
+      <div class="follow-list">
+        <a class="follow-item" data-social="youtube" href="#" target="_blank" rel="noopener">
+          <span class="ico ico-yt"><svg class="icon"><use href="#i-youtube"/></svg></span>
+          <span><strong>YouTube</strong>
+            <small><span data-lang="fr">Séminaires LH2 Confluences en vidéo</span><span data-lang="en">LH2 Confluences seminar recordings</span><span data-lang="ht">Videyo seminè LH2 Confluences</span></small></span>
+          <svg class="icon arrow"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="follow-item" data-social="linkedin" href="#" target="_blank" rel="noopener">
+          <span class="ico ico-li"><svg class="icon"><use href="#i-linkedin"/></svg></span>
+          <span><strong>LinkedIn</strong>
+            <small><span data-lang="fr">Actualités, partenariats, opportunités</span><span data-lang="en">News, partnerships, opportunities</span><span data-lang="ht">Nouvèl, patenarya, opòtinite</span></small></span>
+          <svg class="icon arrow"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="follow-item" data-social="facebook" href="#" target="_blank" rel="noopener">
+          <span class="ico ico-fb"><svg class="icon"><use href="#i-facebook"/></svg></span>
+          <span><strong>Facebook</strong>
+            <small><span data-lang="fr">Vie du laboratoire et annonces</span><span data-lang="en">Lab life and announcements</span><span data-lang="ht">Lavi laboratwa a ak anons</span></small></span>
+          <svg class="icon arrow"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="follow-item" data-social="email" href="#">
+          <span class="ico ico-mail"><svg class="icon"><use href="#i-mail"/></svg></span>
+          <span><strong data-email-text>lhh.chcl@ueh.edu.ht</strong>
+            <small><span data-lang="fr">Écrivez au laboratoire</span><span data-lang="en">Write to the lab</span><span data-lang="ht">Ekri laboratwa a</span></small></span>
+          <svg class="icon arrow"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 50 C240 90 480 10 760 40 C1040 70 1240 30 1440 46 L1440 90 L0 90Z" fill="#FFFFFF"/>
+    <path d="M0 62 C300 30 560 86 860 60 C1100 40 1300 70 1440 58" fill="none" stroke="rgba(232,160,32,.55)" stroke-width="2"/>
   </svg>
 </section>
 
-<!-- ABOUT / MISSION -->
+<!-- ============ MISSION ============ -->
 <section class="about" id="about">
-  <div class="about-grid">
+  <div class="wrap about-grid">
     <div class="about-text reveal">
-      <!-- FR -->
+      <span class="eyebrow"><span data-lang="fr">Mission</span><span data-lang="en">Mission</span><span data-lang="ht">Misyon</span></span>
       <div data-lang="fr">
-        <h3>Une initiative transformatrice pour l'enseignement supérieur en Haïti</h3>
+        <h2>Une initiative transformatrice pour l'enseignement supérieur en Haïti</h2>
         <p>Le LHH est une plateforme de recherche et de formation spécialisée en ingénierie de l'eau, établie à l'Université d'État d'Haïti — Campus Henry Christophe de Limonade, en partenariat avec l'Institut National de la Recherche Scientifique du Québec.</p>
         <p>Face aux inondations récurrentes, à l'érosion côtière et aux impacts des changements climatiques, Haïti a besoin d'ingénieurs et de chercheurs formés localement avec les outils les plus avancés.</p>
-        <div class="highlight-box">
-          <p>Le premier programme de maîtrise recherche en hydraulique et hydroinformatique en Haïti — 13 cours, 5 axes de recherche, des partenaires de classe mondiale.</p>
-        </div>
+        <div class="note">Le premier programme de maîtrise recherche en hydraulique et hydroinformatique en Haïti — 13 cours, 5 axes de recherche, des partenaires de classe mondiale.</div>
       </div>
-      <!-- EN -->
       <div data-lang="en">
-        <h3>A transformative initiative for higher education in Haiti</h3>
+        <h2>A transformative initiative for higher education in Haiti</h2>
         <p>The LHH is a research and training platform specialized in water engineering, established at the Université d'État d'Haïti — Campus Henry Christophe de Limonade, in partnership with the Institut National de la Recherche Scientifique in Québec.</p>
         <p>Facing recurrent floods, coastal erosion, and climate change impacts, Haiti needs locally trained engineers and researchers equipped with state-of-the-art tools.</p>
-        <div class="highlight-box">
-          <p>Haiti's first research master's program in hydraulics and hydroinformatics — 13 courses, 5 research axes, world-class partners.</p>
-        </div>
+        <div class="note">Haiti's first research master's program in hydraulics and hydroinformatics — 13 courses, 5 research axes, world-class partners.</div>
       </div>
-      <!-- HT -->
       <div data-lang="ht">
-        <h3>Yon inisyativ ki transfòme ansèyman siperyè ann Ayiti</h3>
+        <h2>Yon inisyativ ki transfòme ansèyman siperyè ann Ayiti</h2>
         <p>LHH se yon platfòm rechèch ak fòmasyon ki espesyalize nan jeni dlo, ki tabli nan Inivèsite d'Eta d'Ayiti — Kanpis Henry Christophe de Limonade, an patenarya avèk Enstiti Nasyonal Rechèch Syantifik Kebèk.</p>
         <p>Devan inondasyon ki repete, ewozyon kot ak enpak chanjman klimatik, Ayiti bezwen enjenyè ak chèchè ki fòme lokalman avèk zouti ki pi avanse yo.</p>
-        <div class="highlight-box">
-          <p>Premye pwogram metriz rechèch nan idwolik ak idwoenfoòmatik ann Ayiti — 13 kou, 5 aks rechèch, patnè klas mondyal.</p>
-        </div>
+        <div class="note">Premye pwogram metriz rechèch nan idwolik ak idwoenfoòmatik ann Ayiti — 13 kou, 5 aks rechèch, patnè klas mondyal.</div>
       </div>
     </div>
 
-    <div class="about-visual reveal">
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="stat-number">13</div>
-          <div class="stat-label" data-lang="fr">Cours spécialisés</div>
-          <div class="stat-label" data-lang="en">Specialized courses</div>
-          <div class="stat-label" data-lang="ht">Kou espesyalize</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">5</div>
-          <div class="stat-label" data-lang="fr">Axes de recherche</div>
-          <div class="stat-label" data-lang="en">Research axes</div>
-          <div class="stat-label" data-lang="ht">Aks rechèch</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">40–50</div>
-          <div class="stat-label" data-lang="fr">Étudiants formés</div>
-          <div class="stat-label" data-lang="en">Students trained</div>
-          <div class="stat-label" data-lang="ht">Etidyan ki fòme</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">2</div>
-          <div class="stat-label" data-lang="fr">Ans — durée du programme</div>
-          <div class="stat-label" data-lang="en">Years — program duration</div>
-          <div class="stat-label" data-lang="ht">Zan — dire pwogram nan</div>
-        </div>
-      </div>
+    <div class="stats reveal">
+      <div class="stat"><b>13</b><span data-lang="fr">Cours spécialisés</span><span data-lang="en">Specialized courses</span><span data-lang="ht">Kou espesyalize</span></div>
+      <div class="stat"><b>5</b><span data-lang="fr">Axes de recherche</span><span data-lang="en">Research axes</span><span data-lang="ht">Aks rechèch</span></div>
+      <div class="stat"><b>40–50</b><span data-lang="fr">Étudiants formés</span><span data-lang="en">Students trained</span><span data-lang="ht">Etidyan ki fòme</span></div>
+      <div class="stat"><b>2</b><span data-lang="fr">Ans — durée du programme</span><span data-lang="en">Years — program duration</span><span data-lang="ht">Zan — dire pwogram nan</span></div>
     </div>
   </div>
 </section>
 
-<!-- PROGRAMME -->
+<!-- ============ PROGRAMME ============ -->
 <section class="programme" id="programme">
-  <div class="section-header reveal">
-    <div class="section-label" data-lang="fr">Curriculum</div>
-    <div class="section-label" data-lang="en">Curriculum</div>
-    <div class="section-label" data-lang="ht">Kourikoulòm</div>
-
-    <h2 class="section-title" data-lang="fr">Programme de Maîtrise</h2>
-    <h2 class="section-title" data-lang="en">Master's Program</h2>
-    <h2 class="section-title" data-lang="ht">Pwogram Metriz</h2>
-
-    <p class="section-subtitle" data-lang="fr">Un programme structuré en trois blocs thématiques — fondamentaux, spécialisation et méthodologie — complétés par un mémoire de recherche.</p>
-    <p class="section-subtitle" data-lang="en">A program structured in three thematic blocks — fundamentals, specialization, and methodology — complemented by a research thesis.</p>
-    <p class="section-subtitle" data-lang="ht">Yon pwogram ki estrikti nan twa blòk tematik — fondamantal, espesyalizasyon ak metodoloji — konplete pa yon memwa rechèch.</p>
-  </div>
-
-  <div class="programme-grid">
-    <!-- Course cards -->
-    <div class="course-card reveal">
-      <div class="course-number">01</div>
-      <span class="course-type type-fondamental" data-lang="fr">Fondamental</span>
-      <span class="course-type type-fondamental" data-lang="en">Core</span>
-      <span class="course-type type-fondamental" data-lang="ht">Fondamantal</span>
-      <div class="course-title" data-lang="fr">Hydraulique avancée et écoulements en surface libre</div>
-      <div class="course-title" data-lang="en">Advanced Hydraulics and Open-Channel Flow</div>
-      <div class="course-title" data-lang="ht">Idwolik avanse ak ekoulmàn an sifas lib</div>
-      <div class="course-tools"><span class="tool-tag">HEC-RAS</span><span class="tool-tag">Python</span></div>
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><span data-lang="fr">Curriculum</span><span data-lang="en">Curriculum</span><span data-lang="ht">Kourikoulòm</span></span>
+      <h2 class="title"><span data-lang="fr">Programme de maîtrise</span><span data-lang="en">Master's Program</span><span data-lang="ht">Pwogram metriz</span></h2>
+      <p class="lead">
+        <span data-lang="fr">Un programme structuré en trois blocs thématiques — fondamentaux, spécialisation et méthodologie — complétés par un mémoire de recherche.</span>
+        <span data-lang="en">A program structured in three thematic blocks — fundamentals, specialization, and methodology — complemented by a research thesis.</span>
+        <span data-lang="ht">Yon pwogram ki estrikti nan twa blòk tematik — fondamantal, espesyalizasyon ak metodoloji — konplete pa yon memwa rechèch.</span>
+      </p>
     </div>
 
-    <div class="course-card reveal">
-      <div class="course-number">02</div>
-      <span class="course-type type-fondamental" data-lang="fr">Fondamental</span>
-      <span class="course-type type-fondamental" data-lang="en">Core</span>
-      <span class="course-type type-fondamental" data-lang="ht">Fondamantal</span>
-      <div class="course-title" data-lang="fr">Hydrologie appliquée et modélisation des bassins versants</div>
-      <div class="course-title" data-lang="en">Applied Hydrology and Watershed Modeling</div>
-      <div class="course-title" data-lang="ht">Idwoloji aplike ak modelizasyon basen vèsan</div>
-      <div class="course-tools"><span class="tool-tag">HEC-HMS</span><span class="tool-tag">QGIS</span></div>
+    <div class="filters" role="group" aria-label="Filtrer les cours">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true"><span data-lang="fr">Tous (13)</span><span data-lang="en">All (13)</span><span data-lang="ht">Tout (13)</span></button>
+      <button class="chip" type="button" data-filter="core" aria-pressed="false"><span data-lang="fr">Fondamental</span><span data-lang="en">Core</span><span data-lang="ht">Fondamantal</span></button>
+      <button class="chip" type="button" data-filter="spec" aria-pressed="false"><span data-lang="fr">Spécialisation</span><span data-lang="en">Specialization</span><span data-lang="ht">Espesyalizasyon</span></button>
+      <button class="chip" type="button" data-filter="method" aria-pressed="false"><span data-lang="fr">Méthodologie &amp; recherche</span><span data-lang="en">Methodology &amp; research</span><span data-lang="ht">Metodoloji ak rechèch</span></button>
     </div>
 
-    <div class="course-card reveal">
-      <div class="course-number">03</div>
-      <span class="course-type type-fondamental" data-lang="fr">Fondamental</span>
-      <span class="course-type type-fondamental" data-lang="en">Core</span>
-      <span class="course-type type-fondamental" data-lang="ht">Fondamantal</span>
-      <div class="course-title" data-lang="fr">Hydroinformatique et programmation scientifique</div>
-      <div class="course-title" data-lang="en">Hydroinformatics and Scientific Programming</div>
-      <div class="course-title" data-lang="ht">Idwoenfoòmatik ak pwogramasyon syantifik</div>
-      <div class="course-tools"><span class="tool-tag">Python</span><span class="tool-tag">Jupyter</span></div>
-    </div>
-
-    <div class="course-card reveal">
-      <div class="course-number">04</div>
-      <span class="course-type type-fondamental" data-lang="fr">Fondamental</span>
-      <span class="course-type type-fondamental" data-lang="en">Core</span>
-      <span class="course-type type-fondamental" data-lang="ht">Fondamantal</span>
-      <div class="course-title" data-lang="fr">Méthodes numériques pour l'ingénierie de l'eau</div>
-      <div class="course-title" data-lang="en">Numerical Methods for Water Engineering</div>
-      <div class="course-title" data-lang="ht">Metòd nimerik pou jeni dlo</div>
-      <div class="course-tools"><span class="tool-tag">Python</span><span class="tool-tag">MATLAB</span></div>
-    </div>
-
-    <div class="course-card reveal">
-      <div class="course-number">05</div>
-      <span class="course-type type-fondamental" data-lang="fr">Fondamental</span>
-      <span class="course-type type-fondamental" data-lang="en">Core</span>
-      <span class="course-type type-fondamental" data-lang="ht">Fondamantal</span>
-      <div class="course-title" data-lang="fr">SIG et télédétection pour les ressources en eau</div>
-      <div class="course-title" data-lang="en">GIS and Remote Sensing for Water Resources</div>
-      <div class="course-title" data-lang="ht">SIG ak teledeteksyon pou resous dlo</div>
-      <div class="course-tools"><span class="tool-tag">QGIS</span><span class="tool-tag">Google Earth Engine</span></div>
-    </div>
-
-    <div class="course-card reveal">
-      <div class="course-number">06</div>
-      <span class="course-type type-fondamental" data-lang="fr">Fondamental</span>
-      <span class="course-type type-fondamental" data-lang="en">Core</span>
-      <span class="course-type type-fondamental" data-lang="ht">Fondamantal</span>
-      <div class="course-title" data-lang="fr">Analyse de données I — Méthodes déterministes</div>
-      <div class="course-title" data-lang="en">Data Analysis I — Deterministic Methods</div>
-      <div class="course-title" data-lang="ht">Analiz done I — Metòd detèminis</div>
-      <div class="course-tools"><span class="tool-tag">NumPy</span><span class="tool-tag">SciPy</span><span class="tool-tag">Pandas</span></div>
-    </div>
-
-    <div class="course-card reveal">
-      <div class="course-number">07</div>
-      <span class="course-type type-fondamental" data-lang="fr">Fondamental</span>
-      <span class="course-type type-fondamental" data-lang="en">Core</span>
-      <span class="course-type type-fondamental" data-lang="ht">Fondamantal</span>
-      <div class="course-title" data-lang="fr">Analyse de données II — Méthodes probabilistes</div>
-      <div class="course-title" data-lang="en">Data Analysis II — Probabilistic Methods</div>
-      <div class="course-title" data-lang="ht">Analiz done II — Metòd pwobabilis</div>
-      <div class="course-tools"><span class="tool-tag">PyMC</span><span class="tool-tag">Scikit-learn</span></div>
-    </div>
-
-    <div class="course-card specialization reveal">
-      <div class="course-number">08</div>
-      <span class="course-type type-specialisation" data-lang="fr">Spécialisation</span>
-      <span class="course-type type-specialisation" data-lang="en">Specialization</span>
-      <span class="course-type type-specialisation" data-lang="ht">Espesyalizasyon</span>
-      <div class="course-title" data-lang="fr">Hydrodynamique côtière et estuarienne</div>
-      <div class="course-title" data-lang="en">Coastal and Estuarine Hydrodynamics</div>
-      <div class="course-title" data-lang="ht">Idwodinamik kotyè ak estiaryèn</div>
-      <div class="course-tools"><span class="tool-tag">Delft3D-FM</span><span class="tool-tag">MIKE 21</span></div>
-    </div>
-
-    <div class="course-card specialization reveal">
-      <div class="course-number">09</div>
-      <span class="course-type type-specialisation" data-lang="fr">Spécialisation</span>
-      <span class="course-type type-specialisation" data-lang="en">Specialization</span>
-      <span class="course-type type-specialisation" data-lang="ht">Espesyalizasyon</span>
-      <div class="course-title" data-lang="fr">Transport de sédiments et morphodynamique</div>
-      <div class="course-title" data-lang="en">Sediment Transport and Morphodynamics</div>
-      <div class="course-title" data-lang="ht">Transpò sediman ak mòfodinamik</div>
-      <div class="course-tools"><span class="tool-tag">Delft3D-FM</span><span class="tool-tag">XBeach</span></div>
-    </div>
-
-    <div class="course-card specialization reveal">
-      <div class="course-number">10</div>
-      <span class="course-type type-specialisation" data-lang="fr">Spécialisation</span>
-      <span class="course-type type-specialisation" data-lang="en">Specialization</span>
-      <span class="course-type type-specialisation" data-lang="ht">Espesyalizasyon</span>
-      <div class="course-title" data-lang="fr">Modélisation hydrodynamique 1D/2D des rivières et des crues</div>
-      <div class="course-title" data-lang="en">1D/2D Hydrodynamic Modeling of Rivers and Floods</div>
-      <div class="course-title" data-lang="ht">Modelizasyon idwodinamik 1D/2D rivyè ak inondasyon</div>
-      <div class="course-tools"><span class="tool-tag">HEC-RAS</span><span class="tool-tag">MIKE FLOOD</span></div>
-    </div>
-
-    <div class="course-card specialization reveal">
-      <div class="course-number">11</div>
-      <span class="course-type type-specialisation" data-lang="fr">Spécialisation</span>
-      <span class="course-type type-specialisation" data-lang="en">Specialization</span>
-      <span class="course-type type-specialisation" data-lang="ht">Espesyalizasyon</span>
-      <div class="course-title" data-lang="fr">Changements climatiques et adaptation des ressources en eau</div>
-      <div class="course-title" data-lang="en">Climate Change and Water Resources Adaptation</div>
-      <div class="course-title" data-lang="ht">Chanjman klimatik ak adaptasyon resous dlo</div>
-      <div class="course-tools"><span class="tool-tag">CMIP6</span><span class="tool-tag">Python</span><span class="tool-tag">SWAT</span></div>
-    </div>
-
-    <div class="course-card methodology reveal">
-      <div class="course-number">12</div>
-      <span class="course-type type-methodologie" data-lang="fr">Méthodologie</span>
-      <span class="course-type type-methodologie" data-lang="en">Methodology</span>
-      <span class="course-type type-methodologie" data-lang="ht">Metodoloji</span>
-      <div class="course-title" data-lang="fr">Méthodes de recherche et rédaction scientifique (FR/EN)</div>
-      <div class="course-title" data-lang="en">Research Methods and Scientific Writing (FR/EN)</div>
-      <div class="course-title" data-lang="ht">Metòd rechèch ak redaksyon syantifik (FR/EN)</div>
-      <div class="course-tools"><span class="tool-tag">LaTeX</span><span class="tool-tag">Zotero</span></div>
-    </div>
-
-    <div class="course-card reveal" style="background: linear-gradient(135deg, var(--navy), var(--blue)); border: none;">
-      <div class="course-number" style="color: var(--gold);">13</div>
-      <span class="course-type" style="background: rgba(232,160,32,0.2); color: var(--gold);" data-lang="fr">Recherche</span>
-      <span class="course-type" style="background: rgba(232,160,32,0.2); color: var(--gold);" data-lang="en">Research</span>
-      <span class="course-type" style="background: rgba(232,160,32,0.2); color: var(--gold);" data-lang="ht">Rechèch</span>
-      <div class="course-title" style="color: white;" data-lang="fr">Mémoire de maîtrise — Recherche originale</div>
-      <div class="course-title" style="color: white;" data-lang="en">Master's Thesis — Original Research</div>
-      <div class="course-title" style="color: white;" data-lang="ht">Memwa metriz — Rechèch orijinal</div>
-      <div class="course-tools"><span class="tool-tag" style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8);">Tous les outils</span></div>
+    <div class="courses">
+      <article class="course reveal" data-block="core">
+        <div class="course-top"><span class="num">01</span><span class="tag t-core"><span data-lang="fr">Fondamental</span><span data-lang="en">Core</span><span data-lang="ht">Fondamantal</span></span></div>
+        <h3><span data-lang="fr">Hydraulique avancée et écoulements en surface libre</span><span data-lang="en">Advanced Hydraulics and Open-Channel Flow</span><span data-lang="ht">Idwolik avanse ak ekoulmàn an sifas lib</span></h3>
+        <div class="tools"><span>HEC-RAS</span><span>Python</span></div>
+      </article>
+      <article class="course reveal" data-block="core">
+        <div class="course-top"><span class="num">02</span><span class="tag t-core"><span data-lang="fr">Fondamental</span><span data-lang="en">Core</span><span data-lang="ht">Fondamantal</span></span></div>
+        <h3><span data-lang="fr">Hydrologie appliquée et modélisation des bassins versants</span><span data-lang="en">Applied Hydrology and Watershed Modeling</span><span data-lang="ht">Idwoloji aplike ak modelizasyon basen vèsan</span></h3>
+        <div class="tools"><span>HEC-HMS</span><span>QGIS</span></div>
+      </article>
+      <article class="course reveal" data-block="core">
+        <div class="course-top"><span class="num">03</span><span class="tag t-core"><span data-lang="fr">Fondamental</span><span data-lang="en">Core</span><span data-lang="ht">Fondamantal</span></span></div>
+        <h3><span data-lang="fr">Hydroinformatique et programmation scientifique</span><span data-lang="en">Hydroinformatics and Scientific Programming</span><span data-lang="ht">Idwoenfoòmatik ak pwogramasyon syantifik</span></h3>
+        <div class="tools"><span>Python</span><span>Jupyter</span></div>
+      </article>
+      <article class="course reveal" data-block="core">
+        <div class="course-top"><span class="num">04</span><span class="tag t-core"><span data-lang="fr">Fondamental</span><span data-lang="en">Core</span><span data-lang="ht">Fondamantal</span></span></div>
+        <h3><span data-lang="fr">Méthodes numériques pour l'ingénierie de l'eau</span><span data-lang="en">Numerical Methods for Water Engineering</span><span data-lang="ht">Metòd nimerik pou jeni dlo</span></h3>
+        <div class="tools"><span>Python</span><span>MATLAB</span></div>
+      </article>
+      <article class="course reveal" data-block="core">
+        <div class="course-top"><span class="num">05</span><span class="tag t-core"><span data-lang="fr">Fondamental</span><span data-lang="en">Core</span><span data-lang="ht">Fondamantal</span></span></div>
+        <h3><span data-lang="fr">SIG et télédétection pour les ressources en eau</span><span data-lang="en">GIS and Remote Sensing for Water Resources</span><span data-lang="ht">SIG ak teledeteksyon pou resous dlo</span></h3>
+        <div class="tools"><span>QGIS</span><span>Google Earth Engine</span></div>
+      </article>
+      <article class="course reveal" data-block="core">
+        <div class="course-top"><span class="num">06</span><span class="tag t-core"><span data-lang="fr">Fondamental</span><span data-lang="en">Core</span><span data-lang="ht">Fondamantal</span></span></div>
+        <h3><span data-lang="fr">Analyse de données I — Méthodes déterministes</span><span data-lang="en">Data Analysis I — Deterministic Methods</span><span data-lang="ht">Analiz done I — Metòd detèminis</span></h3>
+        <div class="tools"><span>NumPy</span><span>SciPy</span><span>Pandas</span></div>
+      </article>
+      <article class="course reveal" data-block="core">
+        <div class="course-top"><span class="num">07</span><span class="tag t-core"><span data-lang="fr">Fondamental</span><span data-lang="en">Core</span><span data-lang="ht">Fondamantal</span></span></div>
+        <h3><span data-lang="fr">Analyse de données II — Méthodes probabilistes</span><span data-lang="en">Data Analysis II — Probabilistic Methods</span><span data-lang="ht">Analiz done II — Metòd pwobabilis</span></h3>
+        <div class="tools"><span>PyMC</span><span>Scikit-learn</span></div>
+      </article>
+      <article class="course reveal" data-block="spec">
+        <div class="course-top"><span class="num">08</span><span class="tag t-spec"><span data-lang="fr">Spécialisation</span><span data-lang="en">Specialization</span><span data-lang="ht">Espesyalizasyon</span></span></div>
+        <h3><span data-lang="fr">Hydrodynamique côtière et estuarienne</span><span data-lang="en">Coastal and Estuarine Hydrodynamics</span><span data-lang="ht">Idwodinamik kotyè ak estiaryèn</span></h3>
+        <div class="tools"><span>Delft3D-FM</span><span>MIKE 21</span></div>
+      </article>
+      <article class="course reveal" data-block="spec">
+        <div class="course-top"><span class="num">09</span><span class="tag t-spec"><span data-lang="fr">Spécialisation</span><span data-lang="en">Specialization</span><span data-lang="ht">Espesyalizasyon</span></span></div>
+        <h3><span data-lang="fr">Transport de sédiments et morphodynamique</span><span data-lang="en">Sediment Transport and Morphodynamics</span><span data-lang="ht">Transpò sediman ak mòfodinamik</span></h3>
+        <div class="tools"><span>Delft3D-FM</span><span>XBeach</span></div>
+      </article>
+      <article class="course reveal" data-block="spec">
+        <div class="course-top"><span class="num">10</span><span class="tag t-spec"><span data-lang="fr">Spécialisation</span><span data-lang="en">Specialization</span><span data-lang="ht">Espesyalizasyon</span></span></div>
+        <h3><span data-lang="fr">Modélisation hydrodynamique 1D/2D des rivières et des crues</span><span data-lang="en">1D/2D Hydrodynamic Modeling of Rivers and Floods</span><span data-lang="ht">Modelizasyon idwodinamik 1D/2D rivyè ak inondasyon</span></h3>
+        <div class="tools"><span>HEC-RAS</span><span>MIKE FLOOD</span></div>
+      </article>
+      <article class="course reveal" data-block="spec">
+        <div class="course-top"><span class="num">11</span><span class="tag t-spec"><span data-lang="fr">Spécialisation</span><span data-lang="en">Specialization</span><span data-lang="ht">Espesyalizasyon</span></span></div>
+        <h3><span data-lang="fr">Changements climatiques et adaptation des ressources en eau</span><span data-lang="en">Climate Change and Water Resources Adaptation</span><span data-lang="ht">Chanjman klimatik ak adaptasyon resous dlo</span></h3>
+        <div class="tools"><span>CMIP6</span><span>Python</span><span>SWAT</span></div>
+      </article>
+      <article class="course reveal" data-block="method">
+        <div class="course-top"><span class="num">12</span><span class="tag t-method"><span data-lang="fr">Méthodologie</span><span data-lang="en">Methodology</span><span data-lang="ht">Metodoloji</span></span></div>
+        <h3><span data-lang="fr">Méthodes de recherche et rédaction scientifique (FR/EN)</span><span data-lang="en">Research Methods and Scientific Writing (FR/EN)</span><span data-lang="ht">Metòd rechèch ak redaksyon syantifik (FR/EN)</span></h3>
+        <div class="tools"><span>LaTeX</span><span>Zotero</span></div>
+      </article>
+      <article class="course thesis reveal" data-block="method">
+        <div class="course-top"><span class="num">13</span><span class="tag"><span data-lang="fr">Recherche</span><span data-lang="en">Research</span><span data-lang="ht">Rechèch</span></span></div>
+        <h3><span data-lang="fr">Mémoire de maîtrise — Recherche originale</span><span data-lang="en">Master's Thesis — Original Research</span><span data-lang="ht">Memwa metriz — Rechèch orijinal</span></h3>
+        <div class="tools"><span><span data-lang="fr">Tous les outils</span><span data-lang="en">All tools</span><span data-lang="ht">Tout zouti yo</span></span></div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- RESEARCH AXES -->
-<section class="research" id="research">
-  <div class="section-header reveal">
-    <div class="section-label" data-lang="fr">Axes de Recherche</div>
-    <div class="section-label" data-lang="en">Research Axes</div>
-    <div class="section-label" data-lang="ht">Aks Rechèch</div>
-
-    <h2 class="section-title" data-lang="fr">Cinq priorités scientifiques</h2>
-    <h2 class="section-title" data-lang="en">Five scientific priorities</h2>
-    <h2 class="section-title" data-lang="ht">Senk priyorite syantifik</h2>
-
-    <p class="section-subtitle" data-lang="fr">Des thématiques de recherche définies en cohérence avec les priorités nationales haïtiennes en matière de gestion des risques et d'adaptation climatique.</p>
-    <p class="section-subtitle" data-lang="en">Research themes defined in alignment with Haiti's national priorities for risk management and climate adaptation.</p>
-    <p class="section-subtitle" data-lang="ht">Tèm rechèch ki defini an akò avèk priyorite nasyonal Ayiti pou jesyon risk ak adaptasyon klimatik.</p>
+<!-- ============ RESEARCH ============ -->
+<section class="research on-dark" id="research">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><span data-lang="fr">Axes de recherche</span><span data-lang="en">Research axes</span><span data-lang="ht">Aks rechèch</span></span>
+      <h2 class="title"><span data-lang="fr">Cinq priorités scientifiques</span><span data-lang="en">Five scientific priorities</span><span data-lang="ht">Senk priyorite syantifik</span></h2>
+      <p class="lead">
+        <span data-lang="fr">Des thématiques de recherche définies en cohérence avec les priorités nationales haïtiennes en matière de gestion des risques et d'adaptation climatique.</span>
+        <span data-lang="en">Research themes defined in alignment with Haiti's national priorities for risk management and climate adaptation.</span>
+        <span data-lang="ht">Tèm rechèch ki defini an akò avèk priyorite nasyonal Ayiti pou jesyon risk ak adaptasyon klimatik.</span>
+      </p>
+    </div>
+    <div class="axes">
+      <article class="axis reveal">
+        <div class="axis-n">01</div>
+        <h3><span data-lang="fr">Cartographie des risques d'inondation et systèmes d'alerte précoce</span><span data-lang="en">Flood Risk Mapping and Early Warning Systems</span><span data-lang="ht">Katografi risk inondasyon ak sistèm avètisman bonè</span></h3>
+        <p><span data-lang="fr">Développement d'outils de modélisation et cartographie des risques adaptés au terrain haïtien, exploitant les données satellitaires et les modèles hydrauliques 2D haute résolution.</span><span data-lang="en">Development of modeling and risk mapping tools adapted to Haitian terrain, leveraging satellite data and high-resolution 2D hydraulic models.</span><span data-lang="ht">Devlopman zouti modelizasyon ak katografi risk ki adapte pou tèren ayisyen, ki itilize done satelit ak modèl idwolik 2D rezolisyon wo.</span></p>
+      </article>
+      <article class="axis reveal">
+        <div class="axis-n">02</div>
+        <h3><span data-lang="fr">Hydrologie des changements climatiques en contexte tropical insulaire</span><span data-lang="en">Climate Change Hydrology in Tropical Island Contexts</span><span data-lang="ht">Idwoloji chanjman klimatik nan kontèks zile tropikal</span></h3>
+        <p><span data-lang="fr">Évolution des régimes hydrologiques haïtiens face à l'intensification des cyclones, aux modifications des régimes pluviométriques et à l'élévation du niveau marin.</span><span data-lang="en">Evolution of Haitian hydrological regimes facing intensifying cyclones, shifting rainfall patterns, and sea level rise.</span><span data-lang="ht">Evolisyon rejim idwolojik ayisyen fas ak ensitansifikasyon sikòn, chanjman nan rejim lapli ak monte nivo lanmè.</span></p>
+      </article>
+      <article class="axis star reveal">
+        <div class="axis-n">03</div>
+        <h3><span data-lang="fr">Hydrodynamique côtière, tempêtes et vulnérabilité du littoral haïtien</span><span data-lang="en">Coastal Hydrodynamics, Storms, and Haitian Shoreline Vulnerability</span><span data-lang="ht">Idwodinamik kotyè, tanpèt ak vilnerabilite litoral ayisyen</span></h3>
+        <p><span data-lang="fr">Domaine d'excellence le plus distinctif du LHH — surcotes de tempête, érosion côtière, intrusion saline et élévation du niveau de la mer sur la côte nord haïtienne.</span><span data-lang="en">The LHH's most distinctive domain of excellence — storm surge, coastal erosion, saltwater intrusion, and sea level rise along Haiti's northern coast.</span><span data-lang="ht">Domèn ekselans ki pi distenktif LHH la — siskòt tanpèt, ewozyon kotyè, entrizyon salè ak monte nivo lanmè sou kòt nò Ayiti.</span></p>
+      </article>
+      <article class="axis reveal">
+        <div class="axis-n">04</div>
+        <h3><span data-lang="fr">Transport de sédiments et gestion des bassins versants dégradés</span><span data-lang="en">Sediment Transport and Degraded Watershed Management</span><span data-lang="ht">Transpò sediman ak jesyon basen vèsan ki degrade</span></h3>
+        <p><span data-lang="fr">Quantification du transport solide, modélisation de l'envasement et stratégies de reforestation pour les bassins versants haïtiens massivement déboisés.</span><span data-lang="en">Quantification of solid transport, siltation modeling, and reforestation strategies for Haiti's massively deforested watersheds.</span><span data-lang="ht">Kwantifikasyon transpò solid, modelizasyon anvazman ak estrateji rebwazman pou basen vèsan ayisyen ki debwaze masivman.</span></p>
+      </article>
+      <article class="axis reveal">
+        <div class="axis-n">05</div>
+        <h3><span data-lang="fr">Hydroinformatique, intelligence artificielle et gestion des données hydrologiques</span><span data-lang="en">Hydroinformatics, AI, and Hydrological Data Management</span><span data-lang="ht">Idwoenfoòmatik, entelijans atifisyèl ak jesyon done idwolojik</span></h3>
+        <p><span data-lang="fr">Application des méthodes d'apprentissage automatique et des outils numériques modernes à la résolution des problèmes hydrologiques dans un contexte de données limitées.</span><span data-lang="en">Application of machine learning methods and modern digital tools to solve hydrological challenges in data-scarce environments.</span><span data-lang="ht">Aplikasyon metòd aprantisaj otomatik ak zouti nimerik modèn pou rezoud pwoblèm idwolojik nan anviwonman ki gen ti kras done.</span></p>
+      </article>
+    </div>
   </div>
+</section>
 
-  <div class="axes-container">
-    <div class="axis-card reveal">
-      <div class="axis-number">1</div>
-      <div>
-        <div class="axis-title" data-lang="fr">Cartographie des risques d'inondation et systèmes d'alerte précoce</div>
-        <div class="axis-title" data-lang="en">Flood Risk Mapping and Early Warning Systems</div>
-        <div class="axis-title" data-lang="ht">Katografi risk inondasyon ak sistèm avètisman bonè</div>
-        <div class="axis-desc" data-lang="fr">Développement d'outils de modélisation et cartographie des risques adaptés au terrain haïtien, exploitant les données satellitaires et les modèles hydrauliques 2D haute résolution.</div>
-        <div class="axis-desc" data-lang="en">Development of modeling and risk mapping tools adapted to Haitian terrain, leveraging satellite data and high-resolution 2D hydraulic models.</div>
-        <div class="axis-desc" data-lang="ht">Devlopman zouti modelizasyon ak katografi risk ki adapte pou tèren ayisyen, ki itilize done satelit ak modèl idwolik 2D rezolisyon wo.</div>
-      </div>
+<!-- ============ TEAM / ASSOCIATE RESEARCHERS ============ -->
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><span data-lang="fr">Notre réseau</span><span data-lang="en">Our network</span><span data-lang="ht">Rezo nou</span></span>
+      <h2 class="title"><span data-lang="fr">Chercheurs associés</span><span data-lang="en">Associate Researchers</span><span data-lang="ht">Chèchè asosye</span></h2>
+      <p class="lead">
+        <span data-lang="fr">Des chercheuses et chercheurs d'Haïti et de l'étranger qui contribuent à l'encadrement, à l'enseignement et aux projets de recherche du LHH.</span>
+        <span data-lang="en">Researchers from Haiti and abroad who contribute to supervision, teaching and research projects at the LHH.</span>
+        <span data-lang="ht">Chèchè ann Ayiti ak lòt bò dlo k ap kontribye nan ankadreman, ansèyman ak pwojè rechèch LHH yo.</span>
+      </p>
+    </div>
+    <!-- Les cartes sont générées depuis assets/js/site-data.js (LHH_ASSOCIATES) -->
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+<!-- ============ MEDIA / LH2 CONFLUENCES ============ -->
+<section class="media" id="media">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><span data-lang="fr">Médias &amp; séminaires</span><span data-lang="en">Media &amp; seminars</span><span data-lang="ht">Medya ak seminè</span></span>
+      <h2 class="title"><span data-lang="fr">Voir, écouter, suivre</span><span data-lang="en">Watch, listen, follow</span><span data-lang="ht">Gade, koute, swiv</span></h2>
+      <p class="lead">
+        <span data-lang="fr">Nos séminaires scientifiques et la vie du laboratoire, partagés sur YouTube, LinkedIn et Facebook.</span>
+        <span data-lang="en">Our scientific seminars and lab life, shared on YouTube, LinkedIn and Facebook.</span>
+        <span data-lang="ht">Seminè syantifik nou yo ak lavi laboratwa a, pataje sou YouTube, LinkedIn ak Facebook.</span>
+      </p>
     </div>
 
-    <div class="axis-card reveal">
-      <div class="axis-number">2</div>
-      <div>
-        <div class="axis-title" data-lang="fr">Hydrologie des changements climatiques en contexte tropical insulaire</div>
-        <div class="axis-title" data-lang="en">Climate Change Hydrology in Tropical Island Contexts</div>
-        <div class="axis-title" data-lang="ht">Idwoloji chanjman klimatik nan kontèks zile tropikal</div>
-        <div class="axis-desc" data-lang="fr">Évolution des régimes hydrologiques haïtiens face à l'intensification des cyclones, aux modifications des régimes pluviométriques et à l'élévation du niveau marin.</div>
-        <div class="axis-desc" data-lang="en">Evolution of Haitian hydrological regimes facing intensifying cyclones, shifting rainfall patterns, and sea level rise.</div>
-        <div class="axis-desc" data-lang="ht">Evolisyon rejim idwolojik ayisyen fas ak ensitansifikasyon sikòn, chanjman nan rejim lapli ak monte nivo lanmè.</div>
-      </div>
-    </div>
+    <div class="media-grid">
+      <article class="card confluences reveal">
+        <div class="kicker"><span data-lang="fr">Série de séminaires officielle</span><span data-lang="en">Official seminar series</span><span data-lang="ht">Seri seminè ofisyèl</span></div>
+        <h3>LH2 <em>Confluences</em></h3>
+        <p>
+          <span data-lang="fr">La série de séminaires scientifiques du LHH : hydraulique, ressources en eau, modélisation côtière et hydroinformatique — avec des conférenciers haïtiens et internationaux.</span>
+          <span data-lang="en">The LHH scientific seminar series: hydraulics, water resources, coastal modeling and hydroinformatics — featuring Haitian and international speakers.</span>
+          <span data-lang="ht">Seri seminè syantifik LHH a: idwolik, resous dlo, modelizasyon kotyè ak idwoenfoòmatik — avèk konferansye ayisyen ak entènasyonal.</span>
+        </p>
+        <ul class="facts">
+          <li><span data-lang="fr">Une à deux fois par mois, le vendredi</span><span data-lang="en">Once or twice a month, on Fridays</span><span data-lang="ht">Youn oswa de fwa pa mwa, nan vandredi</span></li>
+          <li><span data-lang="fr">Format hybride : en présentiel au CHCL et en ligne</span><span data-lang="en">Hybrid format: in person at CHCL and online</span><span data-lang="ht">Fòma ibrid: an prezansyèl nan CHCL ak sou entènèt</span></li>
+          <li><span data-lang="fr">Ouvert aux étudiants, chercheurs et professionnels</span><span data-lang="en">Open to students, researchers and practitioners</span><span data-lang="ht">Ouvè pou etidyan, chèchè ak pwofesyonèl</span></li>
+        </ul>
+        <a class="btn btn-gold" data-social="youtube" href="#" target="_blank" rel="noopener">
+          <svg class="icon"><use href="#i-youtube"/></svg>
+          <span data-lang="fr">Revoir les séminaires</span><span data-lang="en">Watch past seminars</span><span data-lang="ht">Gade seminè yo ankò</span>
+        </a>
+        <a class="btn btn-gold" data-social-fallback="youtube" href="#contact">
+          <svg class="icon"><use href="#i-mail"/></svg>
+          <span data-lang="fr">Être informé des prochains séminaires</span><span data-lang="en">Get notified of upcoming seminars</span><span data-lang="ht">Resevwa nouvèl pwochen seminè yo</span>
+        </a>
+      </article>
 
-    <div class="axis-card reveal">
-      <div class="axis-number">3</div>
-      <div>
-        <div class="axis-title" data-lang="fr">Hydrodynamique côtière, tempêtes et vulnérabilité du littoral haïtien</div>
-        <div class="axis-title" data-lang="en">Coastal Hydrodynamics, Storms, and Haitian Shoreline Vulnerability</div>
-        <div class="axis-title" data-lang="ht">Idwodinamik kotyè, tanpèt ak vilnerabilite litoral ayisyen</div>
-        <div class="axis-desc" data-lang="fr">Domaine d'excellence le plus distinctif du LHH — surcotes de tempête, érosion côtière, intrusion saline et élévation du niveau de la mer sur la côte nord haïtienne.</div>
-        <div class="axis-desc" data-lang="en">The LHH's most distinctive domain of excellence — storm surge, coastal erosion, saltwater intrusion, and sea level rise along Haiti's northern coast.</div>
-        <div class="axis-desc" data-lang="ht">Domèn ekselans ki pi distenktif LHH la — siskòt tanpèt, ewozyon kotyè, entrizyon salè ak monte nivo lanmè sou kòt nò Ayiti.</div>
-      </div>
-    </div>
+      <div class="media-side">
+        <!-- Vidéo à la une (si youtubeFeaturedVideo est rempli) sinon carte de la chaîne -->
+        <div class="card reveal" id="videoSlot" data-social="youtube">
+          <div class="channel">
+            <svg class="icon yt"><use href="#i-youtube"/></svg>
+            <h4><span data-lang="fr">Notre chaîne YouTube</span><span data-lang="en">Our YouTube channel</span><span data-lang="ht">Chèn YouTube nou an</span></h4>
+            <p><span data-lang="fr">Enregistrements des séminaires, tutoriels et formations du LHH.</span><span data-lang="en">Seminar recordings, tutorials and LHH training sessions.</span><span data-lang="ht">Anrejistreman seminè, titoryèl ak fòmasyon LHH.</span></p>
+            <a class="btn" data-social="youtube" href="#" target="_blank" rel="noopener"><span data-lang="fr">S'abonner</span><span data-lang="en">Subscribe</span><span data-lang="ht">Abòne</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
 
-    <div class="axis-card reveal">
-      <div class="axis-number">4</div>
-      <div>
-        <div class="axis-title" data-lang="fr">Transport de sédiments et gestion des bassins versants dégradés</div>
-        <div class="axis-title" data-lang="en">Sediment Transport and Degraded Watershed Management</div>
-        <div class="axis-title" data-lang="ht">Transpò sediman ak jesyon basen vèsan ki degrade</div>
-        <div class="axis-desc" data-lang="fr">Quantification du transport solide, modélisation de l'envasement et stratégies de reforestation pour les bassins versants haïtiens massivement déboisés.</div>
-        <div class="axis-desc" data-lang="en">Quantification of solid transport, siltation modeling, and reforestation strategies for Haiti's massively deforested watersheds.</div>
-        <div class="axis-desc" data-lang="ht">Kwantifikasyon transpò solid, modelizasyon anvazman ak estrateji rebwazman pou basen vèsan ayisyen ki debwaze masivman.</div>
-      </div>
-    </div>
-
-    <div class="axis-card reveal">
-      <div class="axis-number">5</div>
-      <div>
-        <div class="axis-title" data-lang="fr">Hydroinformatique, intelligence artificielle et gestion des données hydrologiques</div>
-        <div class="axis-title" data-lang="en">Hydroinformatics, AI, and Hydrological Data Management</div>
-        <div class="axis-title" data-lang="ht">Idwoenfoòmatik, entelijans atifisyèl ak jesyon done idwolojik</div>
-        <div class="axis-desc" data-lang="fr">Application des méthodes d'apprentissage automatique et des outils numériques modernes à la résolution des problèmes hydrologiques dans un contexte de données limitées.</div>
-        <div class="axis-desc" data-lang="en">Application of machine learning methods and modern digital tools to solve hydrological challenges in data-scarce environments.</div>
-        <div class="axis-desc" data-lang="ht">Aplikasyon metòd aprantisaj otomatik ak zouti nimerik modèn pou rezoud pwoblèm idwolojik nan anviwonman ki gen ti kras done.</div>
+        <div class="socials-row">
+          <a class="card social-card reveal" data-social="linkedin" href="#" target="_blank" rel="noopener">
+            <span class="ico ico-li"><svg class="icon"><use href="#i-linkedin"/></svg></span>
+            <strong>LinkedIn</strong>
+            <small><span data-lang="fr">Actualités du laboratoire, partenariats, offres et appels à candidatures.</span><span data-lang="en">Lab news, partnerships, openings and calls for applications.</span><span data-lang="ht">Nouvèl laboratwa a, patenarya, ofri ak apèl pou kandidati.</span></small>
+            <span class="go"><span data-lang="fr">Suivre la page →</span><span data-lang="en">Follow the page →</span><span data-lang="ht">Swiv paj la →</span></span>
+          </a>
+          <a class="card social-card reveal" data-social="facebook" href="#" target="_blank" rel="noopener">
+            <span class="ico ico-fb"><svg class="icon"><use href="#i-facebook"/></svg></span>
+            <strong>Facebook</strong>
+            <small><span data-lang="fr">Photos, événements et annonces pour la communauté.</span><span data-lang="en">Photos, events and announcements for the community.</span><span data-lang="ht">Foto, evènman ak anons pou kominote a.</span></small>
+            <span class="go"><span data-lang="fr">Aimer la page →</span><span data-lang="en">Like the page →</span><span data-lang="ht">Renmen paj la →</span></span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SOFTWARE / TOOLS -->
+<!-- ============ SOFTWARE ============ -->
 <section class="software" id="software">
-  <div class="section-header reveal">
-    <div class="section-label" data-lang="fr">Infrastructure numérique</div>
-    <div class="section-label" data-lang="en">Digital Infrastructure</div>
-    <div class="section-label" data-lang="ht">Enfrastrikti nimerik</div>
-
-    <h2 class="section-title" data-lang="fr">Logiciels et outils de formation</h2>
-    <h2 class="section-title" data-lang="en">Software and Training Tools</h2>
-    <h2 class="section-title" data-lang="ht">Lojisyèl ak zouti fòmasyon</h2>
-  </div>
-
-  <div class="software-grid">
-    <div class="software-card reveal">
-      <div class="sw-icon">HR</div>
-      <h4>HEC-RAS / HEC-HMS</h4>
-      <p data-lang="fr">Modélisation hydraulique 1D/2D, pluie-débit</p>
-      <p data-lang="en">1D/2D hydraulic modeling, rainfall-runoff</p>
-      <p data-lang="ht">Modelizasyon idwolik 1D/2D, lapli-debi</p>
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><span data-lang="fr">Infrastructure numérique</span><span data-lang="en">Digital infrastructure</span><span data-lang="ht">Enfrastrikti nimerik</span></span>
+      <h2 class="title"><span data-lang="fr">Logiciels et outils de formation</span><span data-lang="en">Software and Training Tools</span><span data-lang="ht">Lojisyèl ak zouti fòmasyon</span></h2>
     </div>
-    <div class="software-card reveal">
-      <div class="sw-icon">SW</div>
-      <h4>SWMM</h4>
-      <p data-lang="fr">Drainage urbain, eaux pluviales</p>
-      <p data-lang="en">Urban drainage, stormwater</p>
-      <p data-lang="ht">Drenaj iben, dlo lapli</p>
-    </div>
-    <div class="software-card reveal">
-      <div class="sw-icon" style="background: linear-gradient(135deg, #1E4976, #E8A020);">D3</div>
-      <h4>Delft3D-FM / XBeach</h4>
-      <p data-lang="fr">Hydrodynamique côtière 2D/3D</p>
-      <p data-lang="en">2D/3D coastal hydrodynamics</p>
-      <p data-lang="ht">Idwodinamik kotyè 2D/3D</p>
-    </div>
-    <div class="software-card reveal">
-      <div class="sw-icon" style="background: linear-gradient(135deg, #2E7D32, #4CAF50);">QG</div>
-      <h4>QGIS + GEE</h4>
-      <p data-lang="fr">Analyse géospatiale, télédétection</p>
-      <p data-lang="en">Geospatial analysis, remote sensing</p>
-      <p data-lang="ht">Analiz jewospasyal, teledeteksyon</p>
-    </div>
-    <div class="software-card reveal">
-      <div class="sw-icon" style="background: linear-gradient(135deg, #306998, #FFD43B);">Py</div>
-      <h4>Python</h4>
-      <p data-lang="fr">SciPy, NumPy, Pandas, PyMC, Scikit-learn</p>
-      <p data-lang="en">SciPy, NumPy, Pandas, PyMC, Scikit-learn</p>
-      <p data-lang="ht">SciPy, NumPy, Pandas, PyMC, Scikit-learn</p>
+    <div class="sw-grid">
+      <div class="sw reveal"><div class="sw-ic">HR</div><h3>HEC-RAS / HEC-HMS</h3><p><span data-lang="fr">Modélisation hydraulique 1D/2D, pluie-débit</span><span data-lang="en">1D/2D hydraulic modeling, rainfall-runoff</span><span data-lang="ht">Modelizasyon idwolik 1D/2D, lapli-debi</span></p></div>
+      <div class="sw reveal"><div class="sw-ic" style="background:linear-gradient(140deg,#25506f,#4A9FD4)">SW</div><h3>SWMM</h3><p><span data-lang="fr">Drainage urbain, eaux pluviales</span><span data-lang="en">Urban drainage, stormwater</span><span data-lang="ht">Drenaj iben, dlo lapli</span></p></div>
+      <div class="sw reveal"><div class="sw-ic" style="background:linear-gradient(140deg,#1E4976,#E8A020)">D3</div><h3>Delft3D-FM / XBeach</h3><p><span data-lang="fr">Hydrodynamique côtière 2D/3D</span><span data-lang="en">2D/3D coastal hydrodynamics</span><span data-lang="ht">Idwodinamik kotyè 2D/3D</span></p></div>
+      <div class="sw reveal"><div class="sw-ic" style="background:linear-gradient(140deg,#2E7D32,#66BB6A)">QG</div><h3>QGIS + GEE</h3><p><span data-lang="fr">Analyse géospatiale, télédétection</span><span data-lang="en">Geospatial analysis, remote sensing</span><span data-lang="ht">Analiz jewospasyal, teledeteksyon</span></p></div>
+      <div class="sw reveal"><div class="sw-ic" style="background:linear-gradient(140deg,#306998,#D9B526)">Py</div><h3>Python</h3><p>SciPy, NumPy, Pandas, PyMC, Scikit-learn</p></div>
     </div>
   </div>
 </section>
 
-<!-- PARTNERS -->
+<!-- ============ PARTNERS + FUNDING ============ -->
 <section class="partners" id="partners">
-  <div class="section-header reveal">
-    <div class="section-label" data-lang="fr">Partenariats</div>
-    <div class="section-label" data-lang="en">Partnerships</div>
-    <div class="section-label" data-lang="ht">Patenarya</div>
-
-    <h2 class="section-title" data-lang="fr">Réseau de partenaires internationaux</h2>
-    <h2 class="section-title" data-lang="en">International Partner Network</h2>
-    <h2 class="section-title" data-lang="ht">Rezo patnè entènasyonal</h2>
-  </div>
-
-  <div class="partners-grid">
-    <div class="partner-card reveal">
-      <img src="Logo-INRS-horizontal-1024x622.png" alt="INRS" style="filter: none;">
-      <h4>INRS — Centre Eau Terre Environnement</h4>
-      <p data-lang="fr">Québec, Canada — Co-encadrement, échanges d'étudiants, équipements</p>
-      <p data-lang="en">Québec, Canada — Co-supervision, student exchange, equipment</p>
-      <p data-lang="ht">Kebèk, Kanada — Ko-ankadman, echanj etidyan, ekipman</p>
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><span data-lang="fr">Partenariats</span><span data-lang="en">Partnerships</span><span data-lang="ht">Patenarya</span></span>
+      <h2 class="title"><span data-lang="fr">Réseau de partenaires internationaux</span><span data-lang="en">International Partner Network</span><span data-lang="ht">Rezo patnè entènasyonal</span></h2>
     </div>
-    <div class="partner-card reveal">
-      <div style="height:56px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
-        <span style="font-family: var(--font-display); font-size: 22px; color: var(--navy); font-weight: 700;">IHE Delft</span>
-      </div>
-      <h4>IHE Delft Institute for Water Education</h4>
-      <p data-lang="fr">Pays-Bas — Conception curriculaire, bourses NFP, professeurs invités</p>
-      <p data-lang="en">Netherlands — Curriculum design, NFP scholarships, visiting professors</p>
-      <p data-lang="ht">Peyi Ba — Konsepsyon kourikoulòm, bous NFP, pwofesè envite</p>
+    <div class="p-grid">
+      <article class="partner reveal">
+        <div class="logo"><img src="Logo-INRS-horizontal-1024x622.png" alt="INRS"></div>
+        <h3>INRS — Centre Eau Terre Environnement</h3>
+        <p><span data-lang="fr">Québec, Canada — Co-encadrement, échanges d'étudiants, équipements</span><span data-lang="en">Québec, Canada — Co-supervision, student exchange, equipment</span><span data-lang="ht">Kebèk, Kanada — Ko-ankadman, echanj etidyan, ekipman</span></p>
+      </article>
+      <article class="partner reveal">
+        <div class="logo"><span>IHE Delft</span></div>
+        <h3>IHE Delft Institute for Water Education</h3>
+        <p><span data-lang="fr">Pays-Bas — Conception curriculaire, bourses NFP, professeurs invités</span><span data-lang="en">Netherlands — Curriculum design, NFP scholarships, visiting professors</span><span data-lang="ht">Peyi Ba — Konsepsyon kourikoulòm, bous NFP, pwofesè envite</span></p>
+      </article>
+      <article class="partner reveal">
+        <div class="logo"><span>TU Delft</span></div>
+        <h3>TU Delft — Hydraulic Engineering</h3>
+        <p><span data-lang="fr">Pays-Bas — Recherche en hydraulique computationnelle, Delft3D</span><span data-lang="en">Netherlands — Computational hydraulics research, Delft3D</span><span data-lang="ht">Peyi Ba — Rechèch nan idwolik enfòmatik, Delft3D</span></p>
+      </article>
+      <article class="partner reveal">
+        <div class="logo"><span style="color:#00529C">Deltares</span></div>
+        <h3>Deltares</h3>
+        <p><span data-lang="fr">Pays-Bas — Licences logiciels (Delft3D-FM, XBeach), ateliers techniques</span><span data-lang="en">Netherlands — Software licenses (Delft3D-FM, XBeach), technical workshops</span><span data-lang="ht">Peyi Ba — Lisans lojisyèl (Delft3D-FM, XBeach), atelye teknik</span></p>
+      </article>
     </div>
-    <div class="partner-card reveal">
-      <div style="height:56px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
-        <span style="font-family: var(--font-display); font-size: 22px; color: var(--navy); font-weight: 700;">TU Delft</span>
-      </div>
-      <h4>TU Delft — Hydraulic Engineering</h4>
-      <p data-lang="fr">Pays-Bas — Recherche en hydraulique computationnelle, Delft3D</p>
-      <p data-lang="en">Netherlands — Computational hydraulics research, Delft3D</p>
-      <p data-lang="ht">Peyi Ba — Rechèch nan idwolik enfòmatik, Delft3D</p>
-    </div>
-    <div class="partner-card reveal">
-      <div style="height:56px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
-        <span style="font-family: var(--font-display); font-size: 22px; color: #00529C; font-weight: 700;">Deltares</span>
-      </div>
-      <h4>Deltares</h4>
-      <p data-lang="fr">Pays-Bas — Licences logiciels (Delft3D-FM, XBeach), ateliers techniques</p>
-      <p data-lang="en">Netherlands — Software licenses (Delft3D-FM, XBeach), technical workshops</p>
-      <p data-lang="ht">Peyi Ba — Lisans lojisyèl (Delft3D-FM, XBeach), atelye teknik</p>
-    </div>
-  </div>
-</section>
 
-<!-- FUNDING -->
-<section style="background: var(--gray-100); padding: 60px;">
-  <div style="max-width:800px; margin:0 auto; text-align:center;" class="reveal">
-    <div class="section-label" data-lang="fr">Financement</div>
-    <div class="section-label" data-lang="en">Funding</div>
-    <div class="section-label" data-lang="ht">Finansman</div>
-
-    <h2 class="section-title" style="font-size: 28px; margin-bottom: 12px;">
-      <span data-lang="fr">Appel à projets Québec-Haïti 2025–2027</span>
-      <span data-lang="en">Québec-Haiti Call for Projects 2025–2027</span>
-      <span data-lang="ht">Apèl a pwojè Kebèk-Ayiti 2025–2027</span>
-    </h2>
-    <p class="section-subtitle" style="margin-bottom: 24px;">
-      <span data-lang="fr">Ministère des Relations internationales et de la Francophonie du Québec (MRIF)</span>
-      <span data-lang="en">Québec Ministry of International Relations and la Francophonie (MRIF)</span>
-      <span data-lang="ht">Ministè Relasyon Entènasyonal ak Frankofoni Kebèk (MRIF)</span>
-    </p>
-    <div style="display:flex; gap:32px; justify-content:center; flex-wrap:wrap;">
-      <div style="background:white; padding:20px 32px; border-radius:10px; border:1px solid var(--gray-200);">
-        <div style="font-size:12px; color:var(--gray-600); font-weight:600;">2025–2026</div>
-        <div style="font-family:var(--font-display); font-size:28px; font-weight:900; color:var(--navy);">7 000 $</div>
-      </div>
-      <div style="background:white; padding:20px 32px; border-radius:10px; border:1px solid var(--gray-200);">
-        <div style="font-size:12px; color:var(--gray-600); font-weight:600;">2026–2027</div>
-        <div style="font-family:var(--font-display); font-size:28px; font-weight:900; color:var(--navy);">7 000 $</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT / CTA -->
-<section class="cta-section" id="contact">
-  <h2 data-lang="fr">Rejoignez cette initiative</h2>
-  <h2 data-lang="en">Join this initiative</h2>
-  <h2 data-lang="ht">Vin jwenn inisyativ sa a</h2>
-
-  <p data-lang="fr">Pour toute question sur le programme, les partenariats ou les opportunités de recherche, contactez nos coordinateurs.</p>
-  <p data-lang="en">For questions about the program, partnerships, or research opportunities, contact our coordinators.</p>
-  <p data-lang="ht">Pou kesyon sou pwogram nan, patenarya oswa opòtinite rechèch, kontakte kòdonatè nou yo.</p>
-
-  <div class="contact-emails">
-    <a href="mailto:Paul.Celicourt@inrs.ca" class="contact-email">
+    <div class="funding reveal">
       <div>
-        <div class="email-role">INRS — Québec</div>
-        <div>Paul.Celicourt@inrs.ca</div>
+        <span class="eyebrow"><span data-lang="fr">Financement</span><span data-lang="en">Funding</span><span data-lang="ht">Finansman</span></span>
+        <h3><span data-lang="fr">Appel à projets Québec-Haïti 2025–2027</span><span data-lang="en">Québec-Haiti Call for Projects 2025–2027</span><span data-lang="ht">Apèl a pwojè Kebèk-Ayiti 2025–2027</span></h3>
+        <p><span data-lang="fr">Ministère des Relations internationales et de la Francophonie du Québec (MRIF)</span><span data-lang="en">Québec Ministry of International Relations and la Francophonie (MRIF)</span><span data-lang="ht">Ministè Relasyon Entènasyonal ak Frankofoni Kebèk (MRIF)</span></p>
       </div>
-    </a>
-    <a href="mailto:ones.jean@ueh.edu.ht" class="contact-email">
-      <div>
-        <div class="email-role">UEH-CHCL — Haïti</div>
-        <div>ones.jean@ueh.edu.ht</div>
-      </div>
-    </a>
+      <div class="amount"><small>2025–2026</small><b>7 000 $</b></div>
+      <div class="amount"><small>2026–2027</small><b>7 000 $</b></div>
+    </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span><span data-lang="ht">Kontak</span></span>
+      <h2 class="title"><span data-lang="fr">Rejoignez cette initiative</span><span data-lang="en">Join this initiative</span><span data-lang="ht">Vin jwenn inisyativ sa a</span></h2>
+      <p class="lead">
+        <span data-lang="fr">Pour toute question sur le programme, les partenariats ou les opportunités de recherche, écrivez au laboratoire ou contactez nos coordinateurs.</span>
+        <span data-lang="en">For questions about the program, partnerships, or research opportunities, write to the lab or contact our coordinators.</span>
+        <span data-lang="ht">Pou kesyon sou pwogram nan, patenarya oswa opòtinite rechèch, ekri laboratwa a oswa kontakte kòdonatè nou yo.</span>
+      </p>
+    </div>
+
+    <a class="mail-main reveal" data-social="email" href="#">
+      <span class="ico"><svg class="icon"><use href="#i-mail"/></svg></span>
+      <span>
+        <small><span data-lang="fr">Courriel du laboratoire</span><span data-lang="en">Lab email</span><span data-lang="ht">Imèl laboratwa a</span></small>
+        <strong data-email-text>lhh.chcl@ueh.edu.ht</strong>
+      </span>
+    </a>
+
+    <div class="coords reveal">
+      <a class="coord" href="mailto:Paul.Celicourt@inrs.ca"><small>INRS — Québec</small>Paul.Celicourt@inrs.ca</a>
+      <a class="coord" href="mailto:ones.jean@ueh.edu.ht"><small>UEH-CHCL — Haïti</small>ones.jean@ueh.edu.ht</a>
+    </div>
+
+    <div class="social-btns reveal">
+      <a class="yt" data-social="youtube" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-youtube"/></svg>YouTube</a>
+      <a class="li" data-social="linkedin" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <a class="fb" data-social="facebook" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-facebook"/></svg>Facebook</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
 <footer>
-  <div class="footer-top">
-    <div class="footer-brand">
-      <svg width="28" height="28" viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
-        <path d="M72 5 C72 5 24 54 24 82 C24 109 46 130 72 130 C98 130 120 109 120 82 C120 54 72 5 72 5Z" fill="rgba(255,255,255,0.2)"/>
-      </svg>
-      <span>LHH</span>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <img src="assets/logos/LHH_logo_2026_dark.png" alt="LHH — Laboratoire d'Hydraulique et d'Hydroinformatique">
+        <p>
+          <span data-lang="fr">Faculté des Sciences et de Génie · Université d'État d'Haïti · Campus Henry Christophe de Limonade</span>
+          <span data-lang="en">Faculty of Science and Engineering · Université d'État d'Haïti · Henry Christophe Campus, Limonade</span>
+          <span data-lang="ht">Fakilte Syans ak Jeni · Inivèsite d'Eta d'Ayiti · Kanpis Henry Christophe Limonad</span>
+        </p>
+        <div class="f-social">
+          <a data-social="youtube" href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"/></svg></a>
+          <a data-social="linkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+          <a data-social="facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon"><use href="#i-facebook"/></svg></a>
+          <a data-social="email" href="#" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4><span data-lang="fr">Le laboratoire</span><span data-lang="en">The lab</span><span data-lang="ht">Laboratwa a</span></h4>
+        <ul>
+          <li><a href="#about"><span data-lang="fr">Mission</span><span data-lang="en">Mission</span><span data-lang="ht">Misyon</span></a></li>
+          <li><a href="#programme"><span data-lang="fr">Programme de maîtrise</span><span data-lang="en">Master's program</span><span data-lang="ht">Pwogram metriz</span></a></li>
+          <li><a href="#research"><span data-lang="fr">Axes de recherche</span><span data-lang="en">Research axes</span><span data-lang="ht">Aks rechèch</span></a></li>
+          <li><a href="#team"><span data-lang="fr">Chercheurs associés</span><span data-lang="en">Associate researchers</span><span data-lang="ht">Chèchè asosye</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span data-lang="fr">Ressources</span><span data-lang="en">Resources</span><span data-lang="ht">Resous</span></h4>
+        <ul>
+          <li><a href="#media">LH2 Confluences</a></li>
+          <li><a href="#software"><span data-lang="fr">Logiciels</span><span data-lang="en">Software</span><span data-lang="ht">Lojisyèl</span></a></li>
+          <li><a href="#partners"><span data-lang="fr">Partenaires</span><span data-lang="en">Partners</span><span data-lang="ht">Patnè</span></a></li>
+          <li><a data-social="email" href="#" data-email-text>lhh.chcl@ueh.edu.ht</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-links">
-      <a href="#about" data-lang="fr">Mission</a><a href="#about" data-lang="en">Mission</a><a href="#about" data-lang="ht">Misyon</a>
-      <a href="#programme" data-lang="fr">Programme</a><a href="#programme" data-lang="en">Program</a><a href="#programme" data-lang="ht">Pwogram</a>
-      <a href="#research" data-lang="fr">Recherche</a><a href="#research" data-lang="en">Research</a><a href="#research" data-lang="ht">Rechèch</a>
-      <a href="#contact">Contact</a>
+    <div class="f-inst">
+      <img src="assets/logos/UEH_logo_complet_blanc.png" alt="Université d'État d'Haïti">
+      <img src="assets/logos/CHCL_logo_blanc.png" alt="Campus Henry Christophe de l'UEH">
+      <img class="inrs" src="Logo-INRS-horizontal-1024x622.png" alt="INRS">
     </div>
-  </div>
-  <div class="footer-bottom">
-    <span data-lang="fr">© 2025 Laboratoire d'Hydraulique et d'Hydroinformatique · UEH-CHCL · INRS Québec</span>
-    <span data-lang="en">© 2025 Laboratory of Hydraulics and Hydroinformatics · UEH-CHCL · INRS Québec</span>
-    <span data-lang="ht">© 2025 Laboratwa Idwolik ak Idwoenfoòmatik · UEH-CHCL · INRS Kebèk</span>
-    <div class="mrif-note" data-lang="fr">Projet financé par le Ministère des Relations internationales et de la Francophonie du Québec</div>
-    <div class="mrif-note" data-lang="en">Project funded by the Québec Ministry of International Relations and la Francophonie</div>
-    <div class="mrif-note" data-lang="ht">Pwojè ki finanse pa Ministè Relasyon Entènasyonal ak Frankofoni Kebèk</div>
+    <div class="f-bottom">
+      <div>© <span id="yr">2025</span> <span data-lang="fr">Laboratoire d'Hydraulique et d'Hydroinformatique · UEH-CHCL · INRS Québec</span><span data-lang="en">Laboratory of Hydraulics and Hydroinformatics · UEH-CHCL · INRS Québec</span><span data-lang="ht">Laboratwa Idwolik ak Idwoenfoòmatik · UEH-CHCL · INRS Kebèk</span></div>
+      <div class="mrif"><span data-lang="fr">Projet financé par le Ministère des Relations internationales et de la Francophonie du Québec</span><span data-lang="en">Project funded by the Québec Ministry of International Relations and la Francophonie</span><span data-lang="ht">Pwojè ki finanse pa Ministè Relasyon Entènasyonal ak Frankofoni Kebèk</span></div>
+    </div>
   </div>
 </footer>
 
+<button class="to-top" id="toTop" type="button" aria-label="Haut de page"><svg class="icon"><use href="#i-up"/></svg></button>
+
+<script src="assets/js/site-data.js"></script>
 <script>
-// Language switching
-let currentLang = 'fr';
+(function () {
+  var SOCIAL = window.LHH_SOCIAL || {};
+  var PEOPLE = window.LHH_ASSOCIATES || [];
+  var LANGS = ['fr', 'en', 'ht'];
+  var root = document.documentElement;
 
-function setLang(lang) {
-  currentLang = lang;
-  // Update buttons
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.textContent.trim() === (lang === 'fr' ? 'FR' : lang === 'en' ? 'EN' : 'KR'));
+  /* ---------- Language ---------- */
+  function store(key, val) { try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; } }
+  function setLang(lang) {
+    if (LANGS.indexOf(lang) < 0) lang = 'fr';
+    root.lang = lang;
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+    });
+    store('lhh-lang', lang);
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
   });
-  // Show/hide elements
-  document.querySelectorAll('[data-lang]').forEach(el => {
-    const tag = el.tagName.toLowerCase();
-    if (tag === 'span' || tag === 'a') {
-      el.style.display = el.getAttribute('data-lang') === lang ? 'inline' : 'none';
-    } else {
-      el.style.display = el.getAttribute('data-lang') === lang ? 'block' : 'none';
-    }
+  var urlLang = new URLSearchParams(location.search).get('lang');
+  setLang(urlLang || store('lhh-lang') || 'fr');
+
+  /* ---------- Social links (from site-data.js) ---------- */
+  var hrefFor = {
+    youtube: SOCIAL.youtube, linkedin: SOCIAL.linkedin, facebook: SOCIAL.facebook,
+    email: SOCIAL.email ? 'mailto:' + SOCIAL.email : ''
+  };
+  document.querySelectorAll('[data-social]').forEach(function (el) {
+    var url = hrefFor[el.getAttribute('data-social')];
+    if (!url) { el.style.display = 'none'; return; }
+    if (el.tagName === 'A') el.href = url;
   });
-  document.documentElement.lang = lang === 'ht' ? 'ht' : lang;
-}
-
-// Initialize
-setLang('fr');
-
-// Scroll effects
-const nav = document.getElementById('mainNav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 60);
-});
-
-// Reveal on scroll
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
+  // Fallback elements shown only when the matching network is NOT configured
+  document.querySelectorAll('[data-social-fallback]').forEach(function (el) {
+    if (hrefFor[el.getAttribute('data-social-fallback')]) el.style.display = 'none';
   });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  if (SOCIAL.email) document.querySelectorAll('[data-email-text]').forEach(function (el) { el.textContent = SOCIAL.email; });
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  /* ---------- Featured YouTube video (click-to-load, privacy friendly) ---------- */
+  var vid = (SOCIAL.youtubeFeaturedVideo || '').trim();
+  var slot = document.getElementById('videoSlot');
+  if (vid && slot && /^[\w-]{6,20}$/.test(vid)) {
+    slot.style.display = '';
+    slot.innerHTML =
+      '<div class="video"><img class="video-poster" alt="" loading="lazy" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg">' +
+      '<button class="video-play" type="button" aria-label="Lire la vidéo / Play video"><span><svg class="icon"><use href="#i-play"/></svg></span></button></div>';
+    slot.querySelector('.video-play').addEventListener('click', function () {
+      slot.querySelector('.video').innerHTML =
+        '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0" title="YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    });
+  }
+
+  /* ---------- Associate researchers ---------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function tri(v) { // accepts a string or {fr,en,ht}
+    if (!v) return '';
+    if (typeof v === 'string') return esc(v);
+    return LANGS.map(function (l) { return '<span data-lang="' + l + '">' + esc(v[l] || v.fr || v.en || '') + '</span>'; }).join('');
+  }
+  function initials(name) { return esc(String(name).split(/\s+/).filter(Boolean).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase()); }
+  var linkIcons = { linkedin: ['i-linkedin', 'LinkedIn'], scholar: ['i-scholar', 'Google Scholar'], website: ['i-globe', 'Web'], email: ['i-mail', 'Email'] };
+  var peopleEl = document.getElementById('people');
+  if (peopleEl) {
+    var html = PEOPLE.map(function (p) {
+      var links = Object.keys(linkIcons).filter(function (k) { return p.links && p.links[k]; }).map(function (k) {
+        var href = k === 'email' ? 'mailto:' + p.links[k] : p.links[k];
+        var ext = k === 'email' ? '' : ' target="_blank" rel="noopener"';
+        return '<a href="' + esc(href) + '"' + ext + ' aria-label="' + linkIcons[k][1] + '"><svg class="icon"><use href="#' + linkIcons[k][0] + '"/></svg></a>';
+      }).join('');
+      var avatar = p.photo
+        ? '<img class="avatar" src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">'
+        : '<div class="avatar" aria-hidden="true">' + initials(p.name) + '</div>';
+      return '<article class="person reveal">' + avatar +
+        '<h3>' + esc(p.name) + '</h3>' +
+        (p.title ? '<div class="role">' + tri(p.title) + '</div>' : '') +
+        (p.affiliation ? '<div class="aff">' + tri(p.affiliation) + '</div>' : '') +
+        (p.focus ? '<div class="focus">' + tri(p.focus) + '</div>' : '') +
+        (links ? '<div class="person-links">' + links + '</div>' : '') +
+        '</article>';
+    }).join('');
+    html += '<article class="person join reveal">' +
+      '<div class="avatar" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></div>' +
+      '<h3><span data-lang="fr">Devenir chercheur·e associé·e</span><span data-lang="en">Become an associate researcher</span><span data-lang="ht">Vin chèchè asosye</span></h3>' +
+      '<p><span data-lang="fr">Vous souhaitez encadrer, enseigner ou collaborer avec le LHH ? Écrivez-nous.</span><span data-lang="en">Interested in supervising, teaching or collaborating with the LHH? Write to us.</span><span data-lang="ht">Ou ta renmen ankadre, anseye oswa kolabore ak LHH? Ekri nou.</span></p>' +
+      '<a class="btn btn-navy" href="mailto:' + esc(SOCIAL.email || 'lhh.chcl@ueh.edu.ht') + '?subject=' + encodeURIComponent('Chercheur associé LHH') + '"><svg class="icon"><use href="#i-mail"/></svg><span data-lang="fr">Nous écrire</span><span data-lang="en">Get in touch</span><span data-lang="ht">Ekri nou</span></a>' +
+      '</article>';
+    peopleEl.innerHTML = html;
+  }
+
+  /* ---------- Programme filters ---------- */
+  var chips = document.querySelectorAll('.chip');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('data-filter');
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+      document.querySelectorAll('.course').forEach(function (card) {
+        card.classList.toggle('hide', f !== 'all' && card.getAttribute('data-block') !== f);
+      });
+    });
+  });
+
+  /* ---------- Mobile menu ---------- */
+  var nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  function closeMenu() { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('#navLinks a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+
+  /* ---------- Scroll: nav state, back-to-top, active section ---------- */
+  var toTop = document.getElementById('toTop');
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  function onScroll() {
+    var y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 40);
+    toTop.classList.toggle('show', y > 700);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  var links = {};
+  document.querySelectorAll('#navLinks a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && links[en.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+          links[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+
+    var rev = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); rev.unobserve(en.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  /* ---------- Year ---------- */
+  var y = new Date().getFullYear();
+  document.getElementById('yr').textContent = y > 2025 ? '2025–' + y : '2025';
+})();
 </script>
-
 </body>
 </html>

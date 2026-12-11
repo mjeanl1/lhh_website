@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vérification des certificats — LHH · UEH-CHCL</title>
+<link rel="icon" type="image/png" href="/assets/logos/favicon_LHH.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1A3A5C; --navy-deep:#0D1F33; --blue:#2E6DA4; --gold:#E8A020; --cream:#F8F5F0; --line:#E4DED5;
+          --gray-600:#53687A; --ink:#18242F; --ok:#1E7A46; --bad:#B3261E;
+          --font-display:'Playfair Display', Georgia, serif; --font-body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+          --font-mono:'JetBrains Mono', ui-monospace, monospace; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:var(--font-body); color:var(--ink); background:var(--cream); min-height:100vh; display:flex; flex-direction:column; }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .bar { max-width:760px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .bar a.home { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--navy); font-weight:700; }
+  .bar a.home img { height:40px; width:auto; }
+  .bar a.back { color:var(--blue); text-decoration:none; font-weight:600; font-size:.95rem; }
+  .bar a.back:hover { text-decoration:underline; }
+  main { flex:1; max-width:760px; width:100%; margin:0 auto; padding:36px 20px 48px; }
+  .logos { display:flex; align-items:center; justify-content:center; gap:32px; flex-wrap:wrap; margin-bottom:26px; }
+  .logos img { height:52px; width:auto; }
+  .logos img.lhh { height:72px; }
+  .card { background:#fff; border:1px solid var(--line); border-top:4px solid var(--gold); border-radius:16px; padding:32px;
+          box-shadow:0 1px 2px rgba(16,32,48,.06), 0 2px 8px rgba(16,32,48,.05); }
+  h1 { font-family:var(--font-display); color:var(--navy); font-size:clamp(24px,3vw,30px); margin-bottom:6px; }
+  .sub { color:var(--gray-600); margin-bottom:24px; }
+  form { display:flex; gap:10px; flex-wrap:wrap; }
+  input { flex:1 1 260px; font:500 1.05rem var(--font-mono); letter-spacing:.05em; padding:12px 14px;
+          border:1px solid #C9C2B8; border-radius:10px; text-transform:uppercase; background:#fff; color:var(--ink); }
+  input:focus { outline:2px solid var(--blue); outline-offset:1px; border-color:var(--blue); }
+  button { background:var(--navy); color:#fff; border:0; border-radius:10px; padding:12px 22px; font:700 1rem var(--font-body); cursor:pointer; }
+  button:hover { background:var(--blue); }
+  .hint { color:var(--gray-600); font-size:.9rem; margin-top:10px; }
+  #result { margin-top:26px; }
+  .res { border-radius:12px; padding:20px 22px; }
+  .res.ok { background:#EEF7F1; border:1px solid #BFE0CB; }
+  .res.bad { background:#FCEEEE; border:1px solid #F0C5C2; }
+  .badge { font-weight:700; font-size:1.1rem; }
+  .ok .badge { color:var(--ok); } .bad .badge { color:var(--bad); }
+  .res p { margin-top:8px; }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:8px 18px; margin-top:16px; }
+  dt { color:var(--gray-600); } dd { font-weight:600; }
+  dd.name { font-family:var(--font-display); font-size:1.3rem; color:var(--navy); }
+  dd.mono { font-family:var(--font-mono); font-weight:500; }
+  footer { text-align:center; color:var(--gray-600); font-size:.88rem; padding:22px 20px 30px; line-height:1.6; }
+  footer a { color:var(--blue); }
+  @media (max-width:520px) { .card { padding:22px; } dl { grid-template-columns:1fr; gap:2px; } dd { margin-bottom:8px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="home" href="/"><img src="/assets/logos/LHH_icon_2026.png" alt=""><span>LHH · UEH-CHCL</span></a>
+    <a class="back" href="/">← Retour au site</a>
+  </div>
+</header>
+<main>
+  <div class="logos">
+    <img src="/assets/logos/UEH_logo_complet.png" alt="Université d'État d'Haïti">
+    <img src="/assets/logos/CHCL_logo.png" alt="Campus Henry Christophe de l'UEH">
+    <img class="lhh" src="/assets/logos/LHH_logo_2026.png" alt="Laboratoire d'Hydraulique et d'Hydroinformatique">
+  </div>
+  <div class="card">
+    <h1>Vérification d'un certificat</h1>
+    <p class="sub">Certificats délivrés par le Laboratoire d'Hydraulique et d'Hydroinformatique (LHH) de l'UEH-CHCL</p>
+    <form id="f">
+      <input id="cid" autocomplete="off" spellcheck="false" placeholder="ARS26-XXXX-XXXX" aria-label="Numéro du certificat">
+      <button type="submit">Vérifier</button>
+    </form>
+    <p class="hint">Scannez le code QR du certificat, ou saisissez le numéro imprimé sous le code.</p>
+    <div id="result" aria-live="polite"></div>
+  </div>
+</main>
+<footer>
+  En cas de doute sur un certificat, écrivez à <a href="mailto:lhh.chcl@ueh.edu.ht">lhh.chcl@ueh.edu.ht</a>
+</footer>
+<script>
+// Chaque enregistrement est chiffré avec une clé dérivée du numéro du certificat :
+// cette page ne révèle aucun nom à qui ne possède pas déjà le numéro.
+const RECORDS = {"cbbafc67e61684e5fc15cf33967dfa8c28f462cf7288ca4ee1cac15fc2450b3b": {"iv": "BSzFwTiEZyJIlVQi", "ct": "ALV75NML94N8UubJmABfTdd1xy2R4JulnJXDQ2tLOcbmUJ1POiNtX2y/hUBkgM34lFk4XrPvEEl0V+3mFxqAonbW8nfThQ6PaxifIuElpB72ToQBoI8W29/K0vypBmuSuqGYR3JzVKUfNriMYM8vCuQeViEnCp33ohQwUtCKlpsOPTEKxYmdC/tLpzyMRrQG9xILYiUWyn3gQBF834+Rfg2WhLXndBaJuUhsqDaUf3LXrDPZimsZmhxSOtqGMacoUGE3t7gEXiaQLZB0ahpEfM/JMt5pZ5yD2YHRYJm0eO+BSEJJLBeKKFGfOt1NTWRfEw=="}, "deb1e5505c46216748db0a5afe606ebce9f249f7d4f38418ac5c35fcba9cbc76": {"iv": "idiC4m198FmqMpZB", "ct": "2m3hI3DdblFOmmeF4K66qpFLq3uOyugimb8Pb2hQlOHnbTOWwJyjbqlKUpkjkdIz7QqleZVuYDP5+OdOD2HC4giRMDDJ/WwTZpRUrMcNaDJ/WQTwYv6TJqGxkl7ds30aLAgEzhEcIohZzopASOz3+QV5Y/ZLG+z+qg4wMOAgzIka5CEyjHkolTy8hkheb/BdbJyTZO5bazMrFBWvFc7V8dykR2KxREowhXZLrBz6MQusglqWWUc2D2eDGIaBszN2JJVzKTj/RRPAFuzcZNhUkcR7/dxi4N32QuTTvlWNmxUvPKWdHsn8o1ocngqfMswpX2IJ"}, "a7b9a5c50d3f39d41c0f2ae30b88cd3428c89e3028b8abcf2adbb36a4159ead0": {"iv": "xKHTqidvmtIdc7B9", "ct": "NGOUY6RCsAu5FObIjY17kZSGTTs5qReq3OppCXxydrqwWbUv/r7UpoZa2e6gxalYFJ3kh2sm7ADj/XIGmp8S6hKmhX593Qgdq8CuBA2+u2ShN6rkKOtemYAWIlwGHM/YrHgYOzyrpujXXNIw5UC1WUfu268LUmqwp6IHt/SKDjA3e8osceXYq5JbjUKMzpRS77aVpmdBFfAdKd3IUZWp+FraGHTzk9L0+jhiRvDhkPOTlynn0PIINVzxIIBRfDWa9/KyBzVyeRPXzXb+ip/wtZELTfRhpzXx+oT/XR1S2HKtph5vNLuyqLR6PfiP/DlNJwS0um/t"}, "57a490c7febfb283547c0b0ee1e4a1d40530aaeb0b4a338b5423f4515a698e52": {"iv": "xwZRqfAgoIwprxRg", "ct": "k9u+aPlL5g5jY1xrfYoDK/WfhiZaHVShp3PASG6depJAxpiqQ6TpGZFTX/9uKkKyxY9prOT2JDJ4C1EUdnDiy4UjTXQUEKglubVHirJaubMuMjxB0k9eFOjospSpPYocyIAMITt68T8F8GNchFkUAJ8iSq0gtgcTIPOqt4AZk8FyScNqSmzT7wWeexdtS7kO4BX1THjMywQCscUlCK7V/8G0PwfSnFPSYkNMFnrvliIQ0+b5mepTfxbZ9qOY4W+bGMqqRDLLCSUtpozeIS9FcV5LXon40InYlnazm+RMyIoqMXnE76OT7HGR992lhilMYkd5E3tGaA5+guc="}, "d5826d4457ea64de53c571edd29516e5d5850b8f953f34f60e41f9c497436672": {"iv": "+5CHc4RJV1mLq57d", "ct": "uNfKo4ma2KBeJCTLwfHS2WD+3+xlIqQ9L5KxSc43qJeCXAkphk/wMiZvGhnYXtGe4+jAU9UIj8br+AyuVbW1aGh6fv6JGlVjVd93s7dz8++AjBlYBabE4bu1/+RBSIJ/VRlO1T2Lx5ju2Omz0rNucZVRTmLtQR9IBLPwo2V7OIYMI0vuQDET/3M5FWvK5/UUDnNbtVyMKAmeo6bWsBslloMBd4MiDlGb4SRaKB8cSVroprk5krWTLWq+4xTbxIaM5F5Ok4XHygq1k+g9GSVQtc5K420x+pVIlLJoztDvdNlXJ1ZZmA6YPwYcehAdq3zBOg=="}, "d41944b0c3db5bc7634881819b7fbb5e28cc5ee1697702c3eee6e054d397be06": {"iv": "Dv8r6UlTZ7fPLiBB", "ct": "mQexnBzCpX5ma7YzkItoy60+Nv+Fy+HsblQT83Vzuh4zGudQaHjadRXM5QKa8zjEcIFlH/PE/k518dMP34urc9lJn/TXosN+sDVOrqgjwTTfY3PQIhwZ7sJ47fcOJaXzhRROkEhLrnwZ4bosU/Ap3LSZQ5rr0KPSgyPgwIqBXQGimcEwt0D5yD++OTivZaf1XyCK5GUuFjPDkJm0ReAsWP7PlmiZTVyQROGnEnKKYxZ/T8s+psTcFcn9iB5RFQnwDJ1CL1Zaodv1xbEt6X3QHEbHurjEd1RJg0gDDuyxxu8n8RAJyqXphu3UcnohcU5JEh+BE9FOUJOTRw=="}, "542b00ff640f621a52055be69ee19a3ab1ab698ef5ad20058fd76a7bfac6b6f9": {"iv": "/w27/HYFrN/i1/os", "ct": "11dEJZX2DzF43kPJIU33+wEDtLmJbpJXDtzmfWQiAM68iDZTp41aDrVSCCXqg3pM0NdK9VVMxD8l7LEMwbKLxbZ0yM7hyDw480oU/V6+xBCqo3AGogliPqeZO/M11zwl0rPDP92ZHhVoW7FCD+hEGxaa504xixKWXNeRNvSKRBldtOBSyBMxZDVSaLOaiZ5+9WUQIzjw9CttMvJY6uGXunBrKwFyGNT1clfge26XZz+55mQyAc/enwcfcTdQO4ygEInPq5s1PbbCkN19bFsejwXTWClt3IuEPJLd6MYVA/WAqtC49I4sdXFO4tgRWIHSO5Q="}, "edf9c0ab5888ac3f682716d89220dfa98aee2e5b9396f840f8220584f5487ea0": {"iv": "+3fO5YFR+7bVicoT", "ct": "VM2mx8RCcwn1SAcrzoy2KbJAA5i6Auiwv7PyaDncFN4HRxYZyX70YccMVvPfha6vMYTJIyC8g+4wjRUonnwnMZc8zfJ5dEoAAJ0sqfu3ixJXCsJT/CrA5euXmyHNPeGohWqIt51FlG89XkT3yYR+4cJBbqPdFYIqicRXXxpfqP0xWTwgZMO2bIF0oiOx+jlcQG2RbxclhtCqUrMRLe27KRg+vb7+//4Pw9srkTf9N63LLtjpyBLAHECRexzOUhO4Tzpa/fZHP6lcwrIUhBlKpdPmkyGjXRpE7+7T7GGNp5VQ7Sjh6zoQdN1l2lAXxYo="}, "5fe47fa4bc22480ce7526bcab1ec4000b2e075ce8706d17298f1f1ad6d0cccf1": {"iv": "8cMRDnztLK3kV//s", "ct": "/qOgq8G0KjzMs5xIOgc3Ew2suflUXXkX7ys6lFmInJ8nmEwuJ4+D7c+Wy9FV6rZ1YNhl5UtWGr3lPSmDTR5bBOL9+C95H6Tt1xDkl/zLELx7svN/ixjPe1iwRznEVEwyqvjsFNdLYK0j27zcB7XoaC53PWVDPPTmz18q4eT4ncBd2Qu/ifHL0V5+yWHLmTRvKvXFW5UiRUFP9q+pdQkbPTnoJRRJIKKmSpbc0GB+UOA98pZ4IQO+HDpfs3fc2iQoz2KaNq3cyJjRI26a3jewXHeP6weVNnibV0+9NFz+cVueFyLnDaihNCv5BhmCB7EMze2+oEIwyA=="}, "beca1e046cb709a77ee2d6cedca9bab253f403569daa995897048f8940cb56c5": {"iv": "w1KsvbGj2juiIqvA", "ct": "5hvnTI44tpArOSe6tP/ZhFdalYHe3x3jxhGbcArDo4ZeOOgyxQiicAeOzDCYM6ZSVXEtQUXPu9gY9woVFGTkBrftBkZ+GLcqXHSYcap8hlMuEDwRY782QtVsW0jLKp0w0lgSoFw1u41CX3bFC/eU0qP+vWOlQxULX9pT/zeOQ8M8pyBg/I0hjFVWseQpANt/ZQigjrFHIz3IGTYfl8Z4ta4EPT7HsoaHQXWDTQ2kacJFjGmwCmvOucAFhxyegxd/7BvhAu7c9C2tvRbOmYBY7PmHB2g8Lj2ve5DjiV46JgzwqBmF3BPtFhqbH2dWD6bO"}, "3a619a93195c8a12b8591229af9b5341c0b8d97c97d8b300b9e5cf4770027523": {"iv": "96yJ026MW05Jx+Ci", "ct": "PzPTAPtQBIw8JdtlCxDk+yK0++vto2B/fMgocyZHVW/HqcjeBHjQqIDEQy42t/wFBbppGt+8P7QGBjdrbD1WAkw99oiVnCdkQsctmDeF12xyTQAnbMdqoIeFGsllLYHqYmgimSCoi/h4/hUh1EuP3SFbrdUX9syjfIjITBePz3g9H1jIhp0RCwBsL9qocTFpdUh0NEQOTsJ+f8IZCFSQ6ZgZex/kQ8y8MOgHe1oljL0pyaijvEmOzRjG5dh/eGlEcDs48CqRUIFj90lWAuB5HJU2zuoOUX07cR5vi/4GBSfIGjyW+L9kKsUMqhtfx/gs8Nbi"}, "5e1f2011ec47cd2f6d40116ec627a9159cc7840f80ccf705875896391dd6e82a": {"iv": "ZJ19eRVsol6AqLGR", "ct": "UqBKNHVjwqWujaOwYQyeuB4yzB5X749PdpuESBfnt0RKplksvMJXqLuT4lMQPysdVnyLVibaJB8goatAmRVKS8WSYQXWkRYUSrJqkQZxr2nuMCv9OFbituV4nQ7MsZSBV0fLECKp5VZ4JS+F+9Okz+A1qWCm31r78MfxHIeX6lKKH69lL0FoifBum/fd4/MPZuzkPgsauIodBgO0gr2khRdbnrTXQfmzL+yToGVUsZemt9Bq7ZSDtP4sxhp6ev0Kq7lCYh4w6kh+K9VCdcmKoi+iAwjDnEXW4bkOdygMxgF3meBA4z/1tr0xD7iIjYoLuA=="}, "8178ad564362ad683c28efb670d39ec1741f138a84294e59692af927eed4639d": {"iv": "CyFGJW0II2tmivTp", "ct": "DthLFzeAjZmr5dCuu/26HxuBGJuJX3cF2f85ARDZClNnbUA6yO3DsydQwGXTg1BZEq4ato5+tWdinnBddesouHV5HQQ6DnZL2/Y705Anu1N7ru/LGxvsfX12Ji+YO3zGkrQpFpnF60UWlH3+7silOJJ0wZWPPLuyvXyikGET5jl28ABfZbCNFzbNh64q9/72T68MY8bkCjh2+rDwgH+djWe5Oex6ALU2pnkg0wq/EV7nptsvhgfaTIaIGHc2MLBKFuMAyQcGW3oS1i6HMGzoKEqWjct1HOstpGaS6D/1tEaKt9/PhbXTnBN8lEccW0REt0q3"}, "80e56cc7194041c4ed916a3b713e84278e097fec22cd690b89b978757b1790f5": {"iv": "z8E8ipwyCiI35+8J", "ct": "KEgu3EomeibDGg9jnBs4xegBE5kYVYO2dTXvZC18aqLb4H4mGLEQNMrmAMEuq3D4d/JDNOTjLm4UMN/0wWVOC/Qfpgkn2PWzzAbAYyR88ekVhYGqiSFe3lGogyxuxViPLdyb6v7zbpHCR3XyDLQ+pfZPw02Eg/bVXfQXTtYo/pkTNI1I5yx+t1VGcIQ7Ly0BEnqcfJt3v1sX1531detpqBXddYXXlK5VE2Jrw/+epmCIUl/SQ9AucpgxvAME10hpAz3XEiNBTSIHmnL6v1qClVgCMZGDDHmjSwGfsykhFSmnFEuyhaKj0nezPsueg4I22wYH"}, "d5ace53b19bd657a78ed0d8c133878bd6fe050763f1886863541f29a57302d1a": {"iv": "S2hX8LD6cMcrMJNz", "ct": "AOMRXYdni7CLEZhdR1AG+Bo9OR+0dV+RLrZyHHYlS+zPQ/9y/Qrlk7jmC4Doot8/etrra3YyzP43Tf8jr9jKGrUiyULCfv56mfVGTH3cftbSBxi+q1kPSSkPr9e/pWtdXbRkJWCQncLmHf5jzDubOOoQmtoa8FB+jERONSCIynJvkvOFDoP55POzKcq8gJ1N6mNTQWQCPcl36NNg0HWaXhnwVu2NRQZc5YX7ntPbWlAYc0FSRxn/q2+PL/K+MT5c6BZbFRL7T1Ry1/ByA3PObxdTSqewRz/nEC4Pxm3RPEnBFZv+cto9dyN11qFJ/j+z"}, "53c9374709fc6ce01a1a213e826ae0f77b6f4bd9d73a2f1a7c6d2b670267a01b": {"iv": "GGpAAvCoEzsECZST", "ct": "dGREhwuexgRrf/MgEFuiwPnGqTbaviMs+/urGoQpuGrtmSfWoK3DvRxE9Y8vRIr76wr34/HQpQFDgR0W6uVt/HgLSpBHhAthY2M8Wq2M4tk/SH39lTD7FFnqz4q0BPt+CIN3eyfCvg4bU86g1JIoBH8DfdCiJN8Qjd1ACe0X1jo4viNnnupgldF3C3noO82pjkxTM8wde1gBhl5hTFcIs9StqoF9dz9FQOgtHfQ+Q/x9GrdSChP0l8QLI1UtRCJQWE+FH59M9lmrTceCD2u7iWhSDdhz3ISJsDBtjQlN8eJntWAhLXQghGvxUqP7J2TAvg=="}, "b2832871fc3206799d2f8f8e1b9b81b551ede969a8868406fd8b6d3062051237": {"iv": "lvXXkjNNusU/V9HN", "ct": "s5YtPp9evNAArYGftIO4075b6CONgKGIMPmo+S73YV//+y8m1DJ2d+caZuZOAlw+pX86+vzPXoJdjiSAhpweUh58QlLCJnY/GFZyOgyGgECAQE9s3EVvmbHpt0MCRoNU7ZH8ZXGMLbAQhuTmyQdKmfjfJ6WjvSojRNNg1F3aRagS45Ad2J0qUnczrfMONTF7tKNI0fnqC2pTRqs3QmnJko1VEbxxoPIFyHDqLPXuhIMMGZZDWHpurIV6XJkAvbTu/yJ7Blp77sVpJ951Biuk10CUY94D2fghajegQ0DtMa2uGQ8fDg9tIzubFXL/L1Tuyli2oHkpHpg1"}, "5f177e60247b893d72dba2c6ad9af5038080a7b7d606dfd185c63cb1f2c7d47c": {"iv": "JKs3c+W2ZhWevp3E", "ct": "ap0iuAPKQBqCmntd+68cJkdxZhrkEdkNzIgXhRSvAXuLoUWodbiRIvmvv0TE4m/kqY8eM5EyfI8ygCqmPM79nP40o2s/A1jBgDgkxe8HWh7g5GsLnBW7u+2DLWYd8lUJq3x6fVYqfWIqiFrS5qohZARSvx8b6/hSFqjJLVnWvLSY/XUzpcUpHeTYavFApHI61zpyT89s2pXl4ozDh6q7W/WQccL/8fCRXt3h5vCW4m9WeZh4XAodFRdmqAxCajCXo8l+O+2zN1HOMwuL8cEq4fzZuvWg1mApIEai/oLddEQVZzIYmyFLStf1EW4Ydo3Nwgsuf9R7V4c="}, "349a77d6a33f299a945ee3588bb95eb6e4c75a446c056d1b490c09ed5ad3a6b0": {"iv": "axWZUwZXujXB3R1t", "ct": "tyOQAaRXAIwG86BPbGfBiyjyzHo8tbz+AF3drFBpQra82JaI/AxdXLKx+anBtCyMcjYmtiknkdi+DnJd+fiXxr8BBtGkaaE924lsWwhzgftBydTeIRFZDd+bYfrLlG1IdRorjw3Htw+iIRICxT6SHAPXi1OvCkU0pIkbZEBNwY1YrYVHeNXb3fZTTzxpBeEORwdBvrebgYucPuBlHxDRJv0VCNFv6FOQ4p6ZXPnOK8aHgIt+6V4wywCLyCBU62ureIRNYZkoPQuKFEhz9BIbZ3FSsu4NboJkyGpGsoQM7+w+WFt3sJjmCENSOo180JKkZJ4="}, "6c68c096ca042c01da155d41a29a90f5011774356ff12182bda84cac2f319b7a": {"iv": "F63CrcpQvoIo0vAC", "ct": "ZcraSeqZT9AXOzUsAp46ZCtw5BjCfpmjYSia6zA5GgWN6gtdptWr44qIBcYnidRjm+8OYXJw9B9qLGeNGiYGLY2VYsPi5B12BMzBXbeOadbMT0UlmDNHWxOvXOn7QEKqB0N140Cuub/n2wcn1qSTTSgFpopJ4UxizkBoOo8fg9HYA+LD6ZGzmohwCNMlvP6t/GD/CPpMBd+yCRgxq/jZzdusBKFRWGO4kqnO5gSJ4/iBmDDmWz5YTJ5ifAuFHEzS2L4HelvXKcqf6fbLGecomrkmdbcUyGkuCCYRfEufyqsCwJyMNqwS2sO/wTvZsxynANS7mw=="}, "dfdb4c7ea371b22c969438de3197db926049c0bbc4ca003064e1ebecf8392d16": {"iv": "ALKt4Abpm6C0Rpjy", "ct": "jBOML8UbUE6yYoayPzwF1wuK1JLJMTPrYDfLk3NNTcMcP8dvfaBj2MIeSykhOVRXRF+67Gzs8aFnFwv/NeK4pXBV4OOLlMGFOhWuFFMh6efq8wAEDAKMKWu4tJnI/Lvu3abD77DfUXjljUOCqkkR+RgDdY5kuKsDrkMc8zUfH+OgzIK3WIfovig0y3EMYw6e65byDBSSiqXKvrFxbbV8ld/UXqX3+KooVQuTJAgiFhZUfRkyS3TZAl0kACw521pIjiJoAbMqzomB7FiJ6fBm4gfet06+BYzM1QpWlAON1lZ1FJXpMsXYld93+5Vy/cGruhIAAA=="}, "8e62d0c5db13e5225f676e21051039caeb7c3edab0c08318432bfae50564a81e": {"iv": "25btnF76wG/HF+jO", "ct": "KsfkOq6w5pGxlGq4Pm8k8sTdXBhTyaAOaGvYj8zU4Ua2tt1RNGmqROkSaP0meAnfe1HcGBvrSzMlsl4GCbnxV+OcRuFGmJY6Wc9K2q30i8Qtk0/Xzwncud/6rniiWipasIOHZSB75vGjkku+jsB+tBFFqYSIwvRpQUFwkZDHzaXoOyN0k3ISo8F504ofWMe/bXGFoU1q7bnHeZTxz4BJGecy5VTAtsBxSGKqQIEzdpSdWJ5K+XWHQjgQxC9Gqik7HAs2Cypj0Rf+HS45GIRvEl+TjkKEwSSHM6VntmWpRP3Q6dn90erXl5Y0AZZcQQgBCQ=="}, "4be3be13f29cb472f66e9848caf88867e691a65c8e8c3f9a858e603f0db02550": {"iv": "+5x2ZGv8a+lwvcB5", "ct": "4sUMcz3llecldM2C+zyxGaCs96ro9WrF61R3t+qsBmQ7HYF5hdynlAy7/8RVH4oIPZw9+Nk4xw1ShREsrz+Oo57bJwbiGgwtK3aZy7mAyZmdUgcoztoVgwa8kngESr7olM9sI48YUp0g30KuouNvRyiihVjOjh5h+e9GH1RQy+AaGHbjL9A4K9n9fbWKtzG/DsvBuxkL/Ae6lPQJm370FpneYhHcB/Ye1eUC0ngEWu1DZy8HfQkCP52WOM+SmfySXRB3qQwWvoIGO5zxx1QADV8eW8SGoeDpHsKGM8vrFaKxcIuuSmNsDgurul13Bz8m8uWJ"}, "e86e318639c39f0d51c5bbbf225136f8c94ba08b94b87b120ea48d54583b0ae7": {"iv": "vDbnu1iFan77Z4VD", "ct": "0kipj+k/LK8BUbyJzgMN61V+ZJ23PvScd+g5avXSnpOXTWPHYKfYtiRKnkfH9LdgN0bPu+wdIW6EzlQf556WaqoAlBBvEeYfRqZYJuP08repscJ0M/ZYpFyrMqrqBFiZQMgC7i9hCyKWvJ5HQstDd/MiZrq1W9ZVLqR2o7/xXWsISryZYV1MiaNLXu+XsZhLx469cIupcTl7fgZcooHAFHEjWYbltP7IDq7+VaUyEQntLRmXMPVbQg2vGa1khv0Ui572J549xvbjQGmQmIefCR60yH9X87ZwaG1r59nNLS53ptp4WQOmVKelAkVnMRnMRJc="}, "c61d42714fa124b458f4ca968dbfdd133511d543f9c21476a99d761fe78a2747": {"iv": "zAZIPEMAJb+3GTHE", "ct": "g5uzlmUu1WXyCPYN9EqB4SCPWHPxggppAQxK1aht1uYob1sGP4vgMKbLEt+ajrmyp6bsN5tHDBy9bamP25JWiO515ZAbV2sF6fiyC6yGi07UANpj0P0I/VxN3v1dam/qyQYUfIK+/8f7H2UqA7Bl6Gg1IZvk/b6dLLN7j9ky+12RkPe/C766a3bHaCU50FqNNxvwRzhMCpU24JfCQPtfSW8xr5tKMJKubad9KckVb9FeEZ+BVil4/kxKqKrM+wdKgrSys5RCvaMh9hOHoaYK38ybur+28Glur0oo9ml89G9ciFHHYx0ZJ5xQL3L4oAK6lds="}, "bd116673f9bc7286beb734d41a1ca860f2e45951d95f641418ab8d760aa804ff": {"iv": "kXFLGmXDsjOjgwdy", "ct": "UokvKSc/jzkXVcbc5bwvpOZQuNmtm8QS2agWucu+5gTwA9gzH80pvwLRZbD3VwYOzN8hwT9u0ZLFwxD4W+LN0TvfUqIcrlVdDmoY2bD7tucEcOPlEgKNHi7FFGP64gGyCrdnFc/7dA1O+Un3vID7O5D56rgGe8SXZTd2qc0amynYlnVCog1YahWd1xWXk41C3V09ICG8rbFi+K5IJ4t8kTYwnzRopZ3U6aGwlEfKg1bYW2K6VxIHWuKl243B0FwZUM0KwgqWoQ59YSfwwh+4FqvCIrJXJwd/mU+Gk3P+yBXLCjhE6rnlhWtjSYQoCkhUR3RL4DbkqVkdkuLTJTB2"}};
+const PREFIX = "ARS26";
+const enc = new TextEncoder();
+
+function normalize(raw) {
+  const s = (raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!s.startsWith(PREFIX) || s.length !== PREFIX.length + 8) return null;
+  const r = s.slice(PREFIX.length);
+  return `${PREFIX}-${r.slice(0,4)}-${r.slice(4)}`;
+}
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function verify(raw) {
+  const out = document.getElementById("result");
+  const id = normalize(raw);
+  if (!id) {
+    out.innerHTML = `<div class="res bad"><div class="badge">Numéro invalide</div><p>Le format attendu est ${PREFIX}-XXXX-XXXX.</p></div>`;
+    return;
+  }
+  const lookup = hex(await crypto.subtle.digest("SHA-256", enc.encode("lookup|" + id)));
+  const rec = RECORDS[lookup];
+  if (!rec) {
+    out.innerHTML = `<div class="res bad"><div class="badge">✗ Aucun certificat ne correspond à ce numéro</div>
+      <p>Vérifiez la saisie (${esc(id)}). Si le numéro est correct, ce document n'a pas été délivré par le LHH.</p></div>`;
+    return;
+  }
+  const keyBytes = await crypto.subtle.digest("SHA-256", enc.encode("key|" + id));
+  const key = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"]);
+  const data = JSON.parse(new TextDecoder().decode(
+      await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(rec.iv)}, key, b64(rec.ct))));
+  const valid = data.statut === "valide";
+  out.innerHTML = `<div class="res ${valid ? "ok" : "bad"}">
+    <div class="badge">${valid ? "✓ Certificat authentique" : "✗ Certificat révoqué"}</div>
+    <dl>
+      <dt>Titulaire</dt><dd class="name">${esc(data.nom)}</dd>
+      <dt>Formation</dt><dd>${esc(data.programme)}</dd>
+      <dt>Période</dt><dd>${esc(data.dates)}</dd>
+      <dt>Volume horaire</dt><dd>${esc(data.heures)}</dd>
+      <dt>Délivré le</dt><dd>${esc(data.emis)}</dd>
+      <dt>N° du certificat</dt><dd class="mono">${esc(id)}</dd>
+    </dl></div>`;
+}
+
+document.getElementById("f").addEventListener("submit", e => { e.preventDefault(); verify(document.getElementById("cid").value); });
+const q = new URLSearchParams(location.search).get("id");
+if (q) { document.getElementById("cid").value = q; verify(q); }
+</script>
+</body>
+</html>
